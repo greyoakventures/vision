@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T06:51:01-05:00",
+  "updatedAt": "2026-12-03T11:51:49-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -38,62 +38,6 @@
         "pickedUp": 29,
         "remaining": 15
       }
-    },
-    {
-      "id": "MS-MVSJXCKP",
-      "customer": "Ryan V.",
-      "product": "Purple Power",
-      "sacks": 4,
-      "total": 1461,
-      "stage": "delivered",
-      "fulfillment": "delivery",
-      "dates": {
-        "pending": "2026-10-28",
-        "invoice_sent": "2026-10-28",
-        "scheduled": "2026-10-30",
-        "paid": "2026-11-02",
-        "delivered": "2026-11-02"
-      },
-      "next": null,
-      "note": "4 sacks delivered 11/2. Paid by check at delivery, recorded on Homeworks #9449 11/2. QuickBooks #125 not marked paid yet.",
-      "refs": {
-        "quickbooks": [
-          "#125"
-        ],
-        "homeworks": [
-          "#9449"
-        ]
-      },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d8be373c56571dbcaaf1dc23/",
-      "cod": true,
-      "totalNote": "Paid by check at delivery 11/2"
-    },
-    {
-      "id": "MS-MVFZHSGU",
-      "customer": "Matthew B.",
-      "product": "Purple Power",
-      "sacks": 8,
-      "total": 2707,
-      "stage": "delivered",
-      "fulfillment": "delivery",
-      "dates": {
-        "pending": "2026-10-19",
-        "invoice_sent": "2026-10-22",
-        "paid": "2026-10-28",
-        "scheduled": "2026-10-29",
-        "delivered": "2026-11-02"
-      },
-      "next": null,
-      "note": "All 8 sacks delivered 11/2. Paid in full.",
-      "refs": {
-        "quickbooks": [
-          "#123"
-        ],
-        "homeworks": [
-          "#9450"
-        ]
-      },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/870df2ad81d7d0a8c0e5d16d/"
     },
     {
       "id": "MS-MVPRISKO",
@@ -152,30 +96,6 @@
         ]
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/a44c18cb8585db328b531856/"
-    },
-    {
-      "id": "MS-MVWTCN72",
-      "customer": "Curtis N.",
-      "product": "Purple Power",
-      "sacks": 5,
-      "total": 1560,
-      "stage": "delivered",
-      "fulfillment": "pickup",
-      "dates": {
-        "pending": "2026-10-31",
-        "scheduled": "2026-10-31",
-        "paid": "2026-11-01",
-        "delivered": "2026-11-01"
-      },
-      "next": null,
-      "note": "5 sacks, picked up at the shop 11/1. Paid by check at pickup, recorded on Homeworks #9479 11/1.",
-      "refs": {
-        "quickbooks": [],
-        "homeworks": [
-          "#9479"
-        ]
-      },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/8f8eff0353e0ab66ff283203/"
     },
     {
       "id": "MS-MWLBGCID",
