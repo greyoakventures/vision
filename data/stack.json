@@ -1,2350 +1,2360 @@
 {
- "schemaVersion": 1,
- "flowTitles": {
-  "michigan-salt": "Order flow",
-  "grey-oak": "Walkthrough request flow"
- },
- "layerNames": {
-  "grey-oak": {
-   "email": "Email & calendar",
-   "apis": "Forms",
-   "money": "Money"
-  }
- },
- "watch": {
-  "grey-oak": [
-   "Business data on the signup-only account: the Prospect Tracker, Blueprint sheets, and brand files sit on the greyoakventures@gmail.com Drive. Move them to nick@greyoakventures.com as proposed.",
-   "The live greyoakventures.com is served from a branch of the Michigan Salt repo, by a Render service named 'sandbox'. A push to the wrong branch could change the wrong site. Consider giving it its own repo and service.",
-   "Private pages rely only on noindex. robots.txt allows everything, so anyone with the link can open them.",
-   "Two CRM sheets: the Prospect Tracker and an older Side Hustle CRM. Retire the old one if unused.",
-   "DMARC is p=none (monitor only), so others could spoof the domain. Tighten once mail is stable.",
-   "The auto-reply routine has no confirmed owner bot."
-  ],
-  "michigan-salt": [
-   "Sandbox server (michigansalt-sandbox) is a paid $7/mo starter service. It is in use (QuickBooks checkout preview, Oct 30). Suspend it or move it to free when no preview is needed.",
-   "Ops order database now sits on a 1 GB Render disk (about $0.25/mo). Keep taking an export before big changes, and confirm with Flynn that the live orders were restored onto the disk.",
-   "Invoicing overlap: QuickBooks (live), Homeworks (old docs), and Stripe (unused, 0 products). Pick one and retire the rest.",
-   "OSRM public demo server has no uptime promise. The quote falls back to an estimate if it is down.",
-   "The truck tracker's first version put customer contacts in the public repo's git history on Nov 2 before it was encrypted. Consider rewriting that history or confirming it's acceptable."
-  ]
- },
- "lastUpdated": "2026-11-26T06:45-05:00",
- "lastUpdatedLabel": "Nov 26, 2026, 6:45 AM ET",
- "projects": [
-  {
-   "id": "michigan-salt",
-   "name": "Michigan Salt",
-   "domain": "michigansalt.com",
-   "filled": true,
-   "summary": "Truckload ice melt site: quote, request, invoice, ship.",
-   "updated": "2026-11-26T06:45-05:00",
-   "updatedLabel": "Nov 26, 2026, 6:45 AM ET"
+  "schemaVersion": 1,
+  "flowTitles": {
+    "michigan-salt": "Order flow",
+    "grey-oak": "Walkthrough request flow"
   },
-  {
-   "id": "grey-oak",
-   "name": "Grey Oak Ventures",
-   "domain": "greyoakventures.com",
-   "filled": true,
-   "summary": "AI Walkthrough offer: site, request form, auto-reply, booking.",
-   "updated": "2026-11-03T06:31-05:00",
-   "updatedLabel": "Nov 3, 2026, 6:31 AM ET"
-  },
-  {
-   "id": "augusta",
-   "name": "Augusta Lawn Care",
-   "domain": null,
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "log3a",
-   "name": "Log3A",
-   "domain": "getlog3a.com",
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "blueprint",
-   "name": "One-Day AI Blueprint",
-   "domain": null,
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "dog-house",
-   "name": "The Dog House",
-   "domain": null,
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "haul-yeah",
-   "name": "Haul Yeah",
-   "domain": null,
-   "filled": false,
-   "summary": "Paused."
-  },
-  {
-   "id": "holland-wave",
-   "name": "Holland Wave",
-   "domain": null,
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "jen-amazon",
-   "name": "Jen's Amazon",
-   "domain": null,
-   "filled": false,
-   "summary": "Coming later."
-  },
-  {
-   "id": "other",
-   "name": "Other",
-   "domain": null,
-   "filled": false,
-   "summary": "Pointsman, SignFrame, Pastor Mark, Mr. Mow-It-All, and more."
-  }
- ],
- "layers": [
-  {
-   "id": "edge",
-   "name": "Domain",
-   "icon": "globe",
-   "flow": true
-  },
-  {
-   "id": "hosting",
-   "name": "Hosting",
-   "icon": "server",
-   "flow": true
-  },
-  {
-   "id": "frontend",
-   "name": "Website",
-   "icon": "window",
-   "flow": true
-  },
-  {
-   "id": "backend",
-   "name": "Server",
-   "icon": "cpu",
-   "flow": true
-  },
-  {
-   "id": "apis",
-   "name": "Outside services",
-   "icon": "plug",
-   "flow": true
-  },
-  {
-   "id": "data",
-   "name": "Data",
-   "icon": "db",
-   "flow": true
-  },
-  {
-   "id": "email",
-   "name": "Alerts",
-   "icon": "mail",
-   "flow": true
-  },
-  {
-   "id": "money",
-   "name": "Money",
-   "icon": "money",
-   "flow": true
-  },
-  {
-   "id": "analytics",
-   "name": "Analytics",
-   "icon": "chart",
-   "flow": false
-  },
-  {
-   "id": "code",
-   "name": "Code & deploy",
-   "icon": "code",
-   "flow": false
-  }
- ],
- "components": [
-  {
-   "id": "ms-domain",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "edge",
-   "name": "michigansalt.com",
-   "short": "Porkbun DNS",
-   "logo": "porkbun",
-   "color": "#EF7878",
-   "status": "live",
-   "cost": {
-    "monthly": 0.92,
-    "basis": "Porkbun public .com renewal list price $11.08/yr (Porkbun pricing API, Oct 22). Actual invoice not checked.",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://michigansalt.com",
-    "dashboard": "https://porkbun.com/account/domainsSpeedy"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Domain registered and DNS hosted at Porkbun (nameservers *.ns.porkbun.com, checked by DNS lookup). Apex A record 216.24.57.1 (Render) and www CNAME michigansalt.onrender.com. No MX record on michigansalt.com, so no email at this domain.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "cloudflare-edge"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "cloudflare-edge",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "edge",
-   "name": "Render edge / CDN (Cloudflare)",
-   "short": "Cloudflare CDN",
-   "logo": "cloudflare",
-   "color": "#F38020",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Included with Render; no separate Cloudflare account.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Render (vendor)"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Live response headers show server: cloudflare + x-render-origin-server: Render. This is Render's built-in CDN and TLS, not a Cloudflare account of Nick's.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "render-michigansalt"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-workspace",
-   "projects": [
-    "shared",
-    "michigan-salt",
-    "grey-oak",
-    "log3a",
-    "dog-house",
-    "haul-yeah",
-    "augusta",
-    "other"
-   ],
-   "layer": "hosting",
-   "name": "Render workspace \"My Workspace\"",
-   "short": "Render account",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Workspace plan not visible through the connector (Hobby $0 or Pro $25/mo on render.com/pricing).",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "dashboard": "https://dashboard.render.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "The Render account that runs the three Michigan Salt services (site, sandbox, ops board).",
-   "lastVerified": "2026-11-03",
-   "connects": [],
-   "overlapGroup": null,
-   "notesByProject": {
-    "grey-oak": "The Render account that runs the Grey Oak site and the daily brief site."
-   }
-  },
-  {
-   "id": "render-michigansalt",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "hosting",
-   "name": "Render web service: michigansalt",
-   "short": "Render · site",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": 7,
-    "basis": "Render 'starter' instance (0.5 CPU / 512 MB) list price $7/mo, plan read from the Render connector.",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (main)",
-    "url": "https://michigansalt.onrender.com",
-    "dashboard": "https://dashboard.render.com/web/srv-dafcmreq1p3s73b7du5g"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Live customer site. Node web service, Ohio region, starter plan, auto-deploys on every commit to main. Last deploy Oct 31 (1:04 PM ET, Purple Power working temperature corrected to -20°F). /health reports the lead webhook is configured. Last deploy Nov 4 (about 6:20 PM ET): Purple Power hero video on the home page, plus an iPhone playback fix.",
-   "lastVerified": "2026-11-05",
-   "connects": [
-    "node-server"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-ms-sandbox",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "hosting",
-   "name": "Render web service: michigansalt-sandbox",
-   "short": "Render · sandbox",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "test",
-   "cost": {
-    "monthly": 7,
-    "basis": "Render 'starter' list price $7/mo (plan from connector).",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (sandbox/bags-50lb)",
-    "url": "https://michigansalt-sandbox.onrender.com",
-    "dashboard": "https://dashboard.render.com/web/srv-dald6fm1egvs73e6gcf0"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Test copy of the site. Since Oct 30 (about 11:30 PM ET deploys) it previews the qbo-checkout work: QuickBooks invoice checkout with pay-method choice and the card fee folded into delivery. On Oct 31 it added local delivery changes (a per-trip minimum, 4 sacks a trip, up to 8 sacks, Affirm removed as a pay choice) and street-address checks with the free US Census Geocoder before any delivered price. Before that (Oct 29) it previewed the shop-pickup Pay now work; the old 50 lb bags sandbox was saved on the sandbox/bags-50lb-archive branch. Paid starter plan. Possible savings: suspend it or move it to the free plan when no preview is needed.",
-   "lastVerified": "2026-11-03",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-ops",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "hosting",
-   "name": "Render web service: michigansalt-ops",
-   "short": "Render · ops",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": 7.25,
-    "basis": "Render 'starter' list price $7/mo plus the attached 1 GB disk at $0.25/GB/mo list price (plan and disk both read from the Render connector Nov 3). Actual invoice not checked.",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "KITT"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt-ops (main)",
-    "url": "https://michigansalt-ops.onrender.com",
-    "dashboard": "https://dashboard.render.com/web/srv-dafgcsv40ujc73b6f64g"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Order ops board. Node web service, Ohio, starter plan, auto-deploys from main. Since Oct 31 it also relays the order tracker's Refresh button to Vision's on-demand refresh (rate-limited to once a minute). Last deploy Oct 31 (6:07 PM ET). Nov 3: the Render connector now shows a 1 GB persistent disk mounted at /var/data (it showed none on Oct 23). The date it was attached is unconfirmed; the service was last updated Oct 31 (6:07 PM ET). render.yaml still says plan free, but the live service is on starter.",
-   "lastVerified": "2026-11-03",
-   "connects": [
-    "ops-app"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-greyoak-site",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "hosting",
-   "name": "Render static site: greyoak-site-sandbox",
-   "short": "Render · site",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Render static sites are free.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (greyoak-site-sandbox branch)",
-    "url": "https://greyoakventures.com",
-    "dashboard": "https://dashboard.render.com/static/srv-damigvbm8hqs73d9cih0"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Oct 14.",
-   "lastVerified": "2026-11-03",
-   "connects": [
-    "go-site-pages",
-    "go-walkthrough-page",
-    "go-blueprint-page"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-doghouse-phone",
-   "projects": [
-    "dog-house"
-   ],
-   "layer": "hosting",
-   "name": "Render static site: doghouse-phone",
-   "short": "Dog House demo (same repo)",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Render static sites are free.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (doghouse-phone branch)",
-    "url": "https://doghouse-phone.onrender.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "The Dog House phone demo also lives on a branch of the Michigan Salt repo (moved off michigansalt.com Sep 11).",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "gh-michigansalt",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "code",
-   "name": "GitHub repo: michigansalt",
-   "short": "GitHub · site repo",
-   "logo": "github",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "GitHub Free plan (GitHub refused Pages on a private repo, which only Free accounts do). Private repos are free.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "https://github.com/greyoakventures/michigansalt"
-   },
-   "links": [
-    {
-     "label": "Repo",
-     "url": "https://github.com/greyoakventures/michigansalt"
+  "layerNames": {
+    "grey-oak": {
+      "email": "Email & calendar",
+      "apis": "Forms",
+      "money": "Money"
     }
-   ],
-   "confirmed": true,
-   "notes": "Private repo for the Michigan Salt site. Branches: main (live site; Oct 30 the old private VIP price link was switched off), qbo-checkout (Oct 30: checkout that creates a QuickBooks invoice with an instant pay link, a pay-method choice before the price (card, ACH, Affirm, check, cash), and the 2.99% card fee folded into delivery; sandbox only, not live), card-fee-delivery (Oct 30: the card fee change on its own; not live), sandbox/card-fee-plus-pay-now (Oct 30: card fee plus pickup Pay now combined for preview), qbo-invoice (older QuickBooks invoice work, not live), feature/pickup-pay-now (Oct 29: shop-pickup customers choose Pay now through a QuickBooks payment link set by env var PICKUP_PAY_URL, or pay cash at pickup; pickup capped at live stock; not merged or live, previewed on the sandbox), sandbox/bags-50lb (feeds the sandbox server) and sandbox/bags-50lb-archive (old 50 lb bags work), pickup-fix (local pickup work, already merged into main Oct 27), doghouse-phone and greyoak-site-sandbox (other projects).",
-   "lastVerified": "2026-11-03",
-   "connects": [
-    "render-michigansalt",
-    "render-ms-sandbox"
-   ],
-   "overlapGroup": null
   },
-  {
-   "id": "gh-ops",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "code",
-   "name": "GitHub repo: michigansalt-ops",
-   "short": "GitHub · ops repo",
-   "logo": "github",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "GitHub Free plan.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
+  "watch": {
+    "grey-oak": [
+      "Business data on the signup-only account: the Prospect Tracker, Blueprint sheets, and brand files sit on the greyoakventures@gmail.com Drive. Move them to nick@greyoakventures.com as proposed.",
+      "The live greyoakventures.com is served from a branch of the Michigan Salt repo, by a Render service named 'sandbox'. A push to the wrong branch could change the wrong site. Consider giving it its own repo and service.",
+      "Private pages rely only on noindex. robots.txt allows everything, so anyone with the link can open them.",
+      "Two CRM sheets: the Prospect Tracker and an older Side Hustle CRM. Retire the old one if unused.",
+      "DMARC is p=none (monitor only), so others could spoof the domain. Tighten once mail is stable.",
+      "The auto-reply routine has no confirmed owner bot."
     ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "https://github.com/greyoakventures/michigansalt-ops"
-   },
-   "links": [
+    "michigan-salt": [
+      "Sandbox server (michigansalt-sandbox) is a paid $7/mo starter service. It is in use (QuickBooks checkout preview, Oct 30). Suspend it or move it to free when no preview is needed.",
+      "Ops order database now sits on a 1 GB Render disk (about $0.25/mo). Keep taking an export before big changes, and confirm with Flynn that the live orders were restored onto the disk.",
+      "Invoicing overlap: QuickBooks (live), Homeworks (old docs), and Stripe (unused, 0 products). Pick one and retire the rest.",
+      "OSRM public demo server has no uptime promise. The quote falls back to an estimate if it is down.",
+      "The truck tracker's first version put customer contacts in the public repo's git history on Nov 2 before it was encrypted. Consider rewriting that history or confirming it's acceptable."
+    ]
+  },
+  "lastUpdated": "2026-12-04T06:30-05:00",
+  "lastUpdatedLabel": "Dec 4, 2026, 6:30 AM ET",
+  "projects": [
     {
-     "label": "Repo",
-     "url": "https://github.com/greyoakventures/michigansalt-ops"
+      "id": "michigan-salt",
+      "name": "Michigan Salt",
+      "domain": "michigansalt.com",
+      "filled": true,
+      "summary": "Truckload ice melt site: quote, request, invoice, ship.",
+      "updated": "2026-11-26T06:45-05:00",
+      "updatedLabel": "Nov 26, 2026, 6:45 AM ET"
+    },
+    {
+      "id": "grey-oak",
+      "name": "Grey Oak Ventures",
+      "domain": "greyoakventures.com",
+      "filled": true,
+      "summary": "AI Walkthrough offer: site, request form, auto-reply, booking.",
+      "updated": "2026-11-03T06:31-05:00",
+      "updatedLabel": "Nov 3, 2026, 6:31 AM ET"
+    },
+    {
+      "id": "augusta",
+      "name": "Augusta Lawn Care",
+      "domain": null,
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "log3a",
+      "name": "Log3A",
+      "domain": "getlog3a.com",
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "blueprint",
+      "name": "One-Day AI Blueprint",
+      "domain": null,
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "dog-house",
+      "name": "The Dog House",
+      "domain": null,
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "haul-yeah",
+      "name": "Haul Yeah",
+      "domain": null,
+      "filled": false,
+      "summary": "Paused."
+    },
+    {
+      "id": "holland-wave",
+      "name": "Holland Wave",
+      "domain": null,
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "jen-amazon",
+      "name": "Jen's Amazon",
+      "domain": null,
+      "filled": false,
+      "summary": "Coming later."
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "domain": null,
+      "filled": false,
+      "summary": "Pointsman, SignFrame, Pastor Mark, Mr. Mow-It-All, and more."
     }
-   ],
-   "confirmed": true,
-   "notes": "Private repo for the ops board. Branches: main (live ops board; the inventory branch was merged and went live Oct 28), feature/zapier-qbo-invoice (Oct 29: send each new real order once to Zapier to start an unsent QuickBooks invoice; not merged or live), and feature/qbo-sync-and-delivered-button (Oct 29: QuickBooks-to-board sync, a Picked up/Delivered button with undo, and an unpaid-but-delivered flag; not merged or live). The old inventory branch is still listed.",
-   "lastVerified": "2026-11-03",
-   "connects": [
-    "render-ops"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "gh-actions",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "code",
-   "name": "GitHub Actions: assemble-chunks",
-   "short": "GitHub Actions",
-   "logo": "githubactions",
-   "color": "#2088FF",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "GitHub Free includes some Actions minutes for private repos; usage not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt/.github/workflows/assemble-chunks.yml"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Helper workflow that stitches uploaded file chunks into the site pages and commits them. The real deploy is Render auto-deploy on push to main, with no CI build step.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "frontend",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "frontend",
-   "name": "Static HTML / CSS / JavaScript",
-   "short": "HTML / CSS / JS",
-   "logo": "html5",
-   "color": "#E34F26",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "No cost (plain files served by the site server).",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "Edna",
-     "J. Jonah Jameson"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt/public"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "No framework, no build step. Pages: home, Purple Power, super sacks, for contractors, FAQ, thank-you, privacy, terms (privacy and terms added Oct 22). Self-hosted Satoshi fonts. Edna's ice-and-steel look; J3 copy.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "node-server",
-    "goatcounter"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "node-server",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "backend",
-   "name": "Node.js 20 server (server.mjs)",
-   "short": "Node.js server",
-   "logo": "nodedotjs",
-   "color": "#5FA04E",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Runs inside the michigansalt Render service.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt/server.mjs"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Plain Node http server, not Express. Serves pages plus APIs: /api/quote (price quote), /api/lead (quote/abandon events), /api/request (real order request), /health. Prices and origin are kept server-side in JSON, never sent to the browser. Since Oct 28 the public sack stock shown on the site comes from the ops board's public stock endpoint (server refresh with last-good fallback; browser check with a 2-second timeout), and test order stamps are kept off production. Oct 30: the old private VIP price link was turned off on the live site (mechanism kept, tables emptied). Env var names: LEAD_WEBHOOK_URL, LEAD_WEBHOOK_SECRET, PORT; on the qbo-checkout branch only (not live): QBO_CHECKOUT, QBO_EMAIL_FALLBACK, QBO_PUBLIC_BASE, QBO_TEST_NO_SEND, QBO_TEST_CUSTOMER_ID.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "zippopotam",
-    "osrm",
-    "lead-files",
-    "ops-app"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "zippopotam",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "apis",
-   "name": "Zippopotam.us",
-   "short": "Zippopotam",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free public API.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "url": "https://api.zippopotam.us"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Turns the customer's ZIP into a map point for the freight quote.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "osrm",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "apis",
-   "name": "OSRM routing",
-   "short": "OSRM",
-   "logo": "openstreetmap",
-   "color": "#7EBC6F",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free public demo server.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "url": "https://router.project-osrm.org"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Driving miles for the freight part of the quote. Falls back to a straight-line estimate if it fails. Uses a public demo server with no uptime promise.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "lead-files",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "data",
-   "name": "Lead files on site server (leads/*.json)",
-   "short": "Lead log",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of the michigansalt service.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt/lead.mjs"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Each quote, abandon, and request is written to a JSON file and an inbox log on the site server, then forwarded to ops. No disk is attached, so these files are probably wiped on each deploy (unconfirmed). Ops is the lasting copy.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "ops-app",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "backend",
-   "name": "Ops board app (Express + SQLite)",
-   "short": "Express ops board",
-   "logo": "express",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Runs inside the michigansalt-ops Render service.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "KITT"
-    ],
-    "person": "Nick (views board)"
-   },
-   "lives": {
-    "repo": "michigansalt-ops",
-    "url": "https://michigansalt-ops.onrender.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Receives the lead webhook (POST /webhooks/leads with a shared secret), saves the order, and shows Nick a Kanban: lead > quoted > invoiced > awaiting pay > paid > scheduled > delivered. Admin pages need a token. Has an ops-only finance strip that now figures profit from landed cost per sack (Oct 23). The Paid column now reads 'Paid, confirm funds': Mr. Krabs confirms the deposit cleared before an order moves to scheduled. Admin backup and exact restore (export/import) added Oct 23 so orders can be saved before a redeploy. Live since Oct 28: shop inventory with stock events (/admin/inventory) and a private, key-protected phone inventory page (dark view, refresh button with updated time), plus a public stock endpoint that shares only the available sack count and its time. Holds can now carry a delivery date and note (Oct 28). Env var names: WEBHOOK_SECRET, ADMIN_TOKEN, RESEND_API_KEY, ALERT_FROM, ALERT_TO, DATABASE_PATH.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "sqlite",
-    "resend"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "sqlite",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "data",
-   "name": "SQLite order database",
-   "short": "SQLite",
-   "logo": "sqlite",
-   "color": "#003B57",
-   "status": "live",
-   "cost": {
-    "monthly": 0.25,
-    "basis": "1 GB Render disk at $0.25/GB/mo list price, attached to michigansalt-ops (seen in the Render connector Nov 3). Actual invoice not checked.",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt-ops/db.mjs",
-    "dashboard": "DATABASE_PATH /var/data/michigansalt.db"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Orders, abandoned contacts, and supplier invoices in SQLite (better-sqlite3). As of Nov 3 the ops service has a 1 GB persistent Render disk at /var/data, so the database should now survive redeploys (on Oct 23 there was no disk and it was wiped on every redeploy). When the disk was attached, and whether the database was restored onto it, is unconfirmed. The ops board still has a full export and exact restore for backups. The tracker refresh relay also stores its setup file on this disk.",
-   "lastVerified": "2026-11-03",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "resend",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "email",
-   "name": "Resend (order alert email)",
-   "short": "Resend",
-   "logo": "resend",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Resend plan not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "Mr. Mcfeely"
-    ],
-    "person": null
-   },
-   "lives": {
-    "url": "https://resend.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "When a real order request lands, the ops board emails an alert through Resend to the order inbox (default ALERT_TO).",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "gmail-hudsonville"
-   ],
-   "overlapGroup": "email"
-  },
-  {
-   "id": "gmail-hudsonville",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "email",
-   "name": "Gmail order inbox (hudsonville@)",
-   "short": "Gmail inbox",
-   "logo": "gmail",
-   "color": "#EA4335",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Google Workspace plan/seat cost not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Mcfeely"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://mail.google.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Customer-facing inbox for Michigan Salt, where order alerts land. Mr. McFeely watches it.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "email"
-  },
-  {
-   "id": "zapier",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "money",
-   "name": "Zapier (QuickBooks bridge)",
-   "short": "Zapier",
-   "logo": "zapier",
-   "color": "#FF4F00",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free plan per Optimus source map (hudsonville@ account).",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Krabs"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "dashboard": "https://zapier.com/app/zaps"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Connects to QuickBooks Online (1 QBO connection confirmed on the Zapier connector). Used to create one invoice per salt order. The exact Zap steps were not inspected.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "qbo"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "qbo",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "money",
-   "name": "QuickBooks Online",
-   "short": "QuickBooks",
-   "logo": "quickbooks",
-   "color": "#2CA01C",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "QBO subscription tier not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Krabs",
-     "KITT"
-    ],
-    "person": "Nick (approves)"
-   },
-   "lives": {
-    "dashboard": "https://qbo.intuit.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "One invoice per Michigan Salt order, emailed to the customer. Customer pays by QBO pay page, ACH, check, or wire. Salt ships only after Mr. Krabs confirms cleared funds. New Oct 30: Flynn's qbo-checkout branch connects the site straight to QuickBooks through Intuit's API (admin connect page) so each web order creates its own invoice with an instant pay link and a Homeworks copy. It runs only on the sandbox server and is not live yet. The older qbo-invoice branch is not live either.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "invoicing"
-  },
-  {
-   "id": "homeworks",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "money",
-   "name": "Homeworks",
-   "short": "Homeworks",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Homeworks subscription not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "KITT",
-     "Mr. Krabs"
-    ],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Holds Michigan Salt customers and past salt sales. The ops README and Oct 3 tech doc still say Homeworks issues salt invoices. That is outdated, since invoicing now runs through QuickBooks.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "invoicing"
-  },
-  {
-   "id": "stripe",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "money",
-   "name": "Stripe",
-   "short": "Stripe",
-   "logo": "stripe",
-   "color": "#635BFF",
-   "status": "not used",
-   "cost": {
-    "monthly": 0,
-    "basis": "No monthly fee on Stripe's standard plan; per-payment fees only. Not used by this site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Krabs"
-    ],
-    "person": "unconfirmed"
-   },
-   "lives": {
-    "dashboard": "https://dashboard.stripe.com"
-   },
-   "links": [],
-   "confirmed": false,
-   "notes": "Not on michigansalt.com, so customers never pay by card on the site. The connected Stripe account has 0 products. Who owns it and what it will be used for is unconfirmed. Stripe on the site is planned only after the Stripe Capital loan is paid off.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "invoicing"
-  },
-  {
-   "id": "goatcounter",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "analytics",
-   "name": "GoatCounter",
-   "short": "GoatCounter",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free plan per Oct 3 tech doc.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "dashboard": "https://michigansalt.goatcounter.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Privacy-friendly page counts on every Michigan Salt page. Replaced Plausible on Oct 11.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "facebook-leads",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "apis",
-   "name": "Facebook leads",
-   "short": "Facebook leads",
-   "logo": "facebook",
-   "color": "#0866FF",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Ads spend/plan not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Mcfeely"
-    ],
-    "person": "Nick (approves replies)"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": false,
-   "notes": "Per the source map, salt leads also come in from Facebook, and Nick approves replies. Which page and how replies are routed is unconfirmed.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "box-backup",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "data",
-   "name": "Grok Bot box order backup",
-   "short": "Box backup",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of the Grok Bot box.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [
-     "Mr. Krabs",
-     "KITT"
-    ],
-    "person": null
-   },
-   "lives": {
-    "dashboard": "/workspace/ms-orders.json (box)"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "A copy of orders kept on the shared Grok Bot box.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "census-geocoder",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "apis",
-   "name": "US Census Geocoder",
-   "short": "Census Geocoder",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "test",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free public government API.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": null
-   },
-   "lives": {
-    "repo": "michigansalt (sandbox/bags-50lb)",
-    "url": "https://geocoding.geo.census.gov"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Added Oct 31 on the sandbox only, not live. Checks the customer's street address before any delivered price; no match or a ZIP/state mismatch means no price and a message to call. Matched coordinates replace the ZIP center for mileage.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "ms-order-tracker",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "data",
-   "name": "Michigan Salt order tracker (your board + customer pages)",
-   "short": "Order tracker",
-   "logo": "",
-   "color": "#6B2FA0",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Static pages on Vision's free GitHub Pages site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Vision"
-    ],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Added Oct 30. An unlisted board showing every order and its current step, plus a customer page per order (copy link on each card) that refreshes itself every 60 seconds. Michigan Salt branding. Order data comes from Homeworks and QuickBooks emails plus updates from the Michigan Salt group and Optimus Prime; Vision refreshes it Mon-Sat around 7 AM, noon, and 5 PM ET, and since Oct 31 a Refresh button on the board runs a full recheck on demand (sent through the ops server to a Vision webhook routine). Separate from the ops board on Render.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "homeworks",
-    "qbo",
-    "render-ops"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "vision-pages",
-   "projects": [
-    "shared"
-   ],
-   "layer": "code",
-   "name": "GitHub Pages: Vision (this site)",
-   "short": "This page",
-   "logo": "githubpages",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "GitHub Pages is free for public repos.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Vision"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "https://github.com/greyoakventures/vision"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "This visual. The repo is public because GitHub Free does not allow Pages from a private repo. The pages are marked noindex and robots.txt blocks crawlers. Data lives in data/stack.json, refreshed daily by Vision.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-domain",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "edge",
-   "name": "greyoakventures.com",
-   "short": "Porkbun DNS",
-   "logo": "porkbun",
-   "color": "#EF7878",
-   "status": "live",
-   "cost": {
-    "monthly": 0.92,
-    "basis": "Porkbun public .com renewal list price $11.08/yr (Porkbun pricing API). Actual invoice not checked.",
-    "kind": "list-price"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://greyoakventures.com",
-    "dashboard": "https://porkbun.com/account/domainsSpeedy"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Registered and DNS at Porkbun (nameservers *.ns.porkbun.com). Apex A records point to Render; www CNAME greyoak-site-sandbox.onrender.com. MX smtp.google.com, SPF for Google, Google DKIM key, DMARC set to p=none (monitor only). All checked by DNS lookup.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "go-cdn"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-cdn",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "edge",
-   "name": "Render edge / CDN (Cloudflare)",
-   "short": "Cloudflare CDN",
-   "logo": "cloudflare",
-   "color": "#F38020",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Included with Render.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Render (vendor)"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Live headers show server: cloudflare in front of the Render static site. This is Render's built-in CDN and TLS.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "render-greyoak-site"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-site-pages",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "frontend",
-   "name": "Static HTML / CSS / JS (home page)",
-   "short": "Home page",
-   "logo": "html5",
-   "color": "#E34F26",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Plain files on the free static site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "Edna",
-     "J. Jonah Jameson"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (greyoak-site-sandbox branch)",
-    "url": "https://greyoakventures.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "One-page site: stacked logo, email signup form, footer. No framework, no build step. Edna design, J3 copy.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "formsubmit",
-    "go-goatcounter"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-walkthrough-page",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "frontend",
-   "name": "Private Walkthrough page",
-   "short": "Walkthrough page",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of the static site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "Edna",
-     "J. Jonah Jameson"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (greyoak-site-sandbox branch)"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Unlisted, noindex page for The One-Day Walkthrough offer, with a request form. A short /walkthrough URL redirects to it (added Oct 14). Not linked from the home page.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "formsubmit",
-    "go-goatcounter"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-blueprint-page",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "frontend",
-   "name": "Private Blueprint page (One-Day AI Blueprint)",
-   "short": "Blueprint page",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "paused",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of the static site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "michigansalt (greyoak-site-sandbox branch)"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Unlisted, noindex invite-request page for the One-Day AI Blueprint event, with an invitation code field. The event is on hold.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "formsubmit"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "formsubmit",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "apis",
-   "name": "FormSubmit",
-   "short": "FormSubmit",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "FormSubmit is a free service (formsubmit.co: 'Setup is easy and free').",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://formsubmit.co"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Receives all three forms (home signup, Walkthrough request, Blueprint invite) and emails each one to Nick as a table. The target address is hidden in the form code. Spam trap field, no captcha.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "go-gmail"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-workspace",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "email",
-   "name": "Google Workspace (greyoakventures.com)",
-   "short": "Google Workspace",
-   "logo": "google",
-   "color": "#4285F4",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Workspace plan not checked. Google lists booking pages for Business Standard and up ($14/user/mo list), so the plan is probably Standard or higher (unconfirmed).",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://admin.google.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Workspace account for the domain, confirmed by MX, SPF, and DKIM records. nick@greyoakventures.com is the primary email and calendar.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "google"
-  },
-  {
-   "id": "go-gmail",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "email",
-   "name": "Gmail: nick@greyoakventures.com",
-   "short": "Gmail",
-   "logo": "gmail",
-   "color": "#EA4335",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of Google Workspace.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://mail.google.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Primary Grey Oak inbox. FormSubmit delivers 'New Walkthrough request' emails here. Labels in use: 'Walkthrough auto-replied' and 'Walkthrough Nick alerted'.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "go-autoreply"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-autoreply",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "email",
-   "name": "Walkthrough auto-reply routine",
-   "short": "Auto-reply",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "No separate paid tool found. The funnel plan describes it as a Grok Bot routine (unconfirmed).",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "When a 'New Walkthrough request' email lands, an automated reply ('Your Walkthrough request') goes out from nick@greyoakventures.com and the thread is labeled. Tested Oct 16. Which bot runs it, and the routine's code, are unconfirmed. A 5-step follow-up email series is drafted but not launched.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "go-calendar"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-calendar",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "email",
-   "name": "Google Calendar appointment schedule",
-   "short": "Booking calendar",
-   "logo": "googlecalendar",
-   "color": "#4285F4",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of Google Workspace.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [
-     "Leslie"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://calendar.google.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "'Grey Oak Ventures: Walkthrough Call' booking page. Bookings land on the Grey Oak calendar (first one booked Oct 16). Leslie owns Nick's calendars.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-drive",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "data",
-   "name": "Google Drive (greyoakventures@gmail.com)",
-   "short": "Drive (signup acct)",
-   "logo": "googledrive",
-   "color": "#1FA463",
-   "status": "live",
-   "cost": {
-    "monthly": null,
-    "basis": "Storage plan on the signup account not checked.",
-    "kind": "unknown"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {
-    "url": "https://drive.google.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "The Grey Oak sheets and brand files sit on the greyoakventures@gmail.com Drive. That account is meant only for website and service signups. Moving them to nick@greyoakventures.com was proposed, not done.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "google"
-  },
-  {
-   "id": "go-prospects",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "data",
-   "name": "Google Sheet: Prospect Tracker (PRIVATE)",
-   "short": "Prospect Tracker",
-   "logo": "googlesheets",
-   "color": "#34A853",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of Google Drive.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Private prospect list for outreach. Last edited Oct 22. No real CRM yet; this sheet is the list.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "crm"
-  },
-  {
-   "id": "go-oldcrm",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "data",
-   "name": "Google Sheet: Side Hustle CRM",
-   "short": "Old CRM sheet",
-   "logo": "googlesheets",
-   "color": "#34A853",
-   "status": "old",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of Google Drive.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": false,
-   "notes": "Older CRM sheet (last edited Jul 30). Whether it is still used is unconfirmed. It overlaps with the Prospect Tracker.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": "crm"
-  },
-  {
-   "id": "go-blueprint-sheets",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "data",
-   "name": "Blueprint sheets (venues, P&L, invite codes)",
-   "short": "Blueprint sheets",
-   "logo": "googlesheets",
-   "color": "#34A853",
-   "status": "paused",
-   "cost": {
-    "monthly": 0,
-    "basis": "Part of Google Drive.",
-    "kind": "included"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Venue Tracker, P&L Model, and QR / invite-code sheets for the One-Day AI Blueprint. Event on hold.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-stripe",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "money",
-   "name": "Stripe payment link (Blueprint)",
-   "short": "Stripe (planned)",
-   "logo": "stripe",
-   "color": "#635BFF",
-   "status": "paused",
-   "cost": {
-    "monthly": 0,
-    "basis": "Nothing set up yet.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Planned for Blueprint tickets. Not created, price not set. No money flows through Grey Oak yet.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-goatcounter",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "analytics",
-   "name": "GoatCounter (greyoak)",
-   "short": "GoatCounter",
-   "logo": "",
-   "color": "#6B7280",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Free plan per the Oct 3 tech doc.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "dashboard": "https://greyoak.goatcounter.com"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Page counts on the home, Walkthrough, and Blueprint pages (added Oct 11).",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-gh-site",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "code",
-   "name": "GitHub: michigansalt repo, greyoak-site-sandbox branch",
-   "short": "GitHub · site branch",
-   "logo": "github",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "GitHub Free plan.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "https://github.com/greyoakventures/michigansalt/tree/greyoak-site-sandbox"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to that branch auto-deploys greyoakventures.com. Last change Oct 14.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "render-greyoak-site"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-tracker-demo",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "frontend",
-   "name": "Order tracker demo (sample data)",
-   "short": "Tracker demo",
-   "logo": "",
-   "color": "#6B2FA0",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Static pages on Vision's free GitHub Pages site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Vision"
-    ],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Added Oct 30. A copy of the Michigan Salt order tracker board and customer pages filled with made-up sample customers (Purple Power only), for showing Walkthrough prospects the kind of order tracking Grey Oak can build. Unlisted.",
-   "lastVerified": "2026-11-02",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "go-gh-brief",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "code",
-   "name": "GitHub: daily-brief repo",
-   "short": "GitHub · brief repo",
-   "logo": "github",
-   "color": "#353b44",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "GitHub Free plan.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "J. Jonah Jameson"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "https://github.com/greyoakventures/daily-brief"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Private repo for the daily AI briefings site.",
-   "lastVerified": "2026-11-02",
-   "connects": [
-    "render-daily-brief"
-   ],
-   "overlapGroup": null
-  },
-  {
-   "id": "render-daily-brief",
-   "projects": [
-    "grey-oak"
-   ],
-   "layer": "hosting",
-   "name": "Render static site: daily-brief",
-   "short": "Render · daily brief",
-   "logo": "render",
-   "color": "#46E3B7",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Render static sites are free.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Flynn",
-     "J. Jonah Jameson"
-    ],
-    "person": "Nick"
-   },
-   "lives": {
-    "repo": "daily-brief (master)",
-    "url": "https://daily-brief-5dnm.onrender.com",
-    "dashboard": "https://dashboard.render.com/static/srv-db0geg9srm7s73fg7tcg"
-   },
-   "links": [],
-   "confirmed": true,
-   "notes": "Daily AI briefings site (noindex), listed under Grey Oak in the source map. Auto-deploys from master; last updated Nov 2.",
-   "lastVerified": "2026-11-03",
-   "connects": [],
-   "overlapGroup": null
-  },
-  {
-   "id": "ms-supplier-tracker",
-   "projects": [
-    "michigan-salt"
-   ],
-   "layer": "data",
-   "name": "Supplier truckload tracker (private, passcode)",
-   "short": "Truck tracker",
-   "logo": "",
-   "color": "#6B2FA0",
-   "status": "live",
-   "cost": {
-    "monthly": 0,
-    "basis": "Static pages on Vision's free GitHub Pages site.",
-    "kind": "free"
-   },
-   "owner": {
-    "bots": [
-     "Vision"
-    ],
-    "person": "Nick"
-   },
-   "lives": {},
-   "links": [],
-   "confirmed": true,
-   "notes": "Added Nov 2. Tracks each truckload on order from the supplier, with an owner view and a limited view for the supplier contact. Both views are encrypted in the page itself and each needs its own passcode, because they show customer contacts and addresses; the passcodes are stored only on the box and never in chat or the repo. Each view has a Refresh button. The limited view never shows money or customer payments. Source data is a file on the box and is rebuilt into the encrypted pages. A first version briefly exposed contact details in the public repo history on Nov 2 before encryption was added (history not yet rewritten; unconfirmed whether that matters).",
-   "lastVerified": "2026-11-03",
-   "connects": [],
-   "overlapGroup": null
-  }
- ],
- "bots": [
-  {
-   "id": "nick",
-   "name": "Nick",
-   "role": "Owner",
-   "kind": "person",
-   "touches": [
-    "qbo",
-    "ops-app",
-    "gmail-hudsonville",
-    "facebook-leads",
-    "go-gmail",
-    "go-calendar",
-    "go-prospects",
-    "go-workspace"
-   ],
-   "confirmed": true,
-   "notes": "Approves invoices, Facebook replies, and anything public."
-  },
-  {
-   "id": "optimus",
-   "name": "Optimus Prime",
-   "role": "Coordinator",
-   "projects": [
-    "shared",
-    "grey-oak"
-   ],
-   "touches": [],
-   "confirmed": true,
-   "notes": "Coordinates Grey Oak work (per source map)."
-  },
-  {
-   "id": "flynn",
-   "name": "Flynn",
-   "role": "Website developer",
-   "touches": [
-    "gh-michigansalt",
-    "gh-ops",
-    "render-michigansalt",
-    "render-ms-sandbox",
-    "render-ops",
-    "frontend",
-    "node-server",
-    "ops-app",
-    "go-domain",
-    "go-site-pages",
-    "go-walkthrough-page",
-    "go-blueprint-page",
-    "formsubmit",
-    "go-goatcounter",
-    "go-gh-site",
-    "go-gh-brief",
-    "render-daily-brief",
-    "render-greyoak-site"
-   ],
-   "confirmed": true,
-   "notes": "Wrote and ships the site and ops board (commits in the repo history)."
-  },
-  {
-   "id": "edna",
-   "name": "Edna",
-   "role": "Design",
-   "touches": [
-    "frontend",
-    "go-site-pages",
-    "go-walkthrough-page"
-   ],
-   "confirmed": true,
-   "notes": "Ice-and-steel look and copy passes (named in commits)."
-  },
-  {
-   "id": "j3",
-   "name": "J. Jonah Jameson",
-   "role": "Copy",
-   "touches": [
-    "frontend",
-    "go-site-pages",
-    "go-walkthrough-page",
-    "go-gh-brief",
-    "render-daily-brief"
-   ],
-   "confirmed": true,
-   "notes": "Page copy (per site README)."
-  },
-  {
-   "id": "kitt",
-   "name": "KITT",
-   "role": "Ops",
-   "touches": [
-    "ops-app",
-    "homeworks",
-    "qbo"
-   ],
-   "confirmed": true,
-   "notes": "Order ops and invoice drafting (per source map)."
-  },
-  {
-   "id": "krabs",
-   "name": "Mr. Krabs",
-   "role": "Money",
-   "touches": [
-    "qbo",
-    "zapier",
-    "stripe",
-    "box-backup"
-   ],
-   "confirmed": true,
-   "notes": "QuickBooks invoices; confirms cleared funds before salt ships."
-  },
-  {
-   "id": "mcfeely",
-   "name": "Mr. Mcfeely",
-   "role": "Email",
-   "touches": [
-    "gmail-hudsonville",
-    "resend"
-   ],
-   "confirmed": true,
-   "notes": "Watches the hudsonville@ inbox where order alerts land."
-  },
-  {
-   "id": "ms-room",
-   "name": "Michigan Salt room",
-   "role": "Project room",
-   "projects": [],
-   "touches": [],
-   "confirmed": false,
-   "notes": "Where Michigan Salt work is discussed. Whether this is a separate bot, and what it owns, is unconfirmed."
-  },
-  {
-   "id": "docbrown",
-   "name": "Doc Brown",
-   "role": "Software engineer",
-   "projects": [
-    "log3a"
-   ],
-   "touches": [],
-   "confirmed": true,
-   "notes": "Software engineer."
-  },
-  {
-   "id": "leslie",
-   "name": "Leslie",
-   "role": "Calendar",
-   "projects": [],
-   "touches": [
-    "go-calendar"
-   ],
-   "confirmed": true,
-   "notes": "Owns Nick's Google Calendars, including Grey Oak (per source map)."
-  },
-  {
-   "id": "vision",
-   "name": "Vision",
-   "role": "Visuals",
-   "projects": [
-    "shared"
-   ],
-   "touches": [
-    "vision-pages",
-    "ms-order-tracker",
-    "go-tracker-demo"
-   ],
-   "confirmed": true,
-   "notes": "Builds and refreshes this page daily."
-  }
- ],
- "flows": {
-  "grey-oak": [
-   {
-    "step": 1,
-    "title": "Visit",
-    "icon": "globe",
-    "components": [
-     "go-domain",
-     "go-cdn",
-     "render-greyoak-site",
-     "go-walkthrough-page",
-     "go-goatcounter"
-    ],
-    "detail": "A prospect opens the private Walkthrough link. Porkbun DNS points to Render, Render's CDN serves the page, and GoatCounter counts the visit."
-   },
-   {
-    "step": 2,
-    "title": "Request",
-    "icon": "send",
-    "components": [
-     "go-walkthrough-page",
-     "formsubmit"
-    ],
-    "detail": "They fill in the Walkthrough request form. FormSubmit receives it."
-   },
-   {
-    "step": 3,
-    "title": "Alert",
-    "icon": "mail",
-    "components": [
-     "formsubmit",
-     "go-gmail"
-    ],
-    "detail": "FormSubmit emails a 'New Walkthrough request' table to nick@greyoakventures.com."
-   },
-   {
-    "step": 4,
-    "title": "Auto-reply",
-    "icon": "send",
-    "components": [
-     "go-autoreply",
-     "go-gmail"
-    ],
-    "detail": "An automatic reply goes out from nick@greyoakventures.com and the thread gets labeled."
-   },
-   {
-    "step": 5,
-    "title": "Book",
-    "icon": "calc",
-    "components": [
-     "go-calendar"
-    ],
-    "detail": "The prospect picks a time on the Walkthrough Call booking page, and it lands on the Grey Oak calendar."
-   },
-   {
-    "step": 6,
-    "title": "Walkthrough",
-    "icon": "truck",
-    "components": [
-     "go-prospects"
-    ],
-    "detail": "Nick does the on-site day and follows up by hand. The follow-up email series is drafted but not launched."
-   }
   ],
-  "michigan-salt": [
-   {
-    "step": 1,
-    "title": "Visit",
-    "icon": "globe",
-    "components": [
-     "ms-domain",
-     "cloudflare-edge",
-     "render-michigansalt",
-     "frontend",
-     "goatcounter"
+  "layers": [
+    {
+      "id": "edge",
+      "name": "Domain",
+      "icon": "globe",
+      "flow": true
+    },
+    {
+      "id": "hosting",
+      "name": "Hosting",
+      "icon": "server",
+      "flow": true
+    },
+    {
+      "id": "frontend",
+      "name": "Website",
+      "icon": "window",
+      "flow": true
+    },
+    {
+      "id": "backend",
+      "name": "Server",
+      "icon": "cpu",
+      "flow": true
+    },
+    {
+      "id": "apis",
+      "name": "Outside services",
+      "icon": "plug",
+      "flow": true
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "icon": "db",
+      "flow": true
+    },
+    {
+      "id": "email",
+      "name": "Alerts",
+      "icon": "mail",
+      "flow": true
+    },
+    {
+      "id": "money",
+      "name": "Money",
+      "icon": "money",
+      "flow": true
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "icon": "chart",
+      "flow": false
+    },
+    {
+      "id": "code",
+      "name": "Code & deploy",
+      "icon": "code",
+      "flow": false
+    }
+  ],
+  "components": [
+    {
+      "id": "ms-domain",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "edge",
+      "name": "michigansalt.com",
+      "short": "Porkbun DNS",
+      "logo": "porkbun",
+      "color": "#EF7878",
+      "status": "live",
+      "cost": {
+        "monthly": 0.92,
+        "basis": "Porkbun public .com renewal list price $11.08/yr (Porkbun pricing API, Oct 22). Actual invoice not checked.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://michigansalt.com",
+        "dashboard": "https://porkbun.com/account/domainsSpeedy"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Domain registered and DNS hosted at Porkbun (nameservers *.ns.porkbun.com, checked by DNS lookup). Apex A record 216.24.57.1 (Render) and www CNAME michigansalt.onrender.com. No MX record on michigansalt.com, so no email at this domain.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "cloudflare-edge"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "cloudflare-edge",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "edge",
+      "name": "Render edge / CDN (Cloudflare)",
+      "short": "Cloudflare CDN",
+      "logo": "cloudflare",
+      "color": "#F38020",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Included with Render; no separate Cloudflare account.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Render (vendor)"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Live response headers show server: cloudflare + x-render-origin-server: Render. This is Render's built-in CDN and TLS, not a Cloudflare account of Nick's.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "render-michigansalt"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-workspace",
+      "projects": [
+        "shared",
+        "michigan-salt",
+        "grey-oak",
+        "log3a",
+        "dog-house",
+        "haul-yeah",
+        "augusta",
+        "other"
+      ],
+      "layer": "hosting",
+      "name": "Render workspace \"My Workspace\"",
+      "short": "Render account",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Workspace plan not visible through the connector (Hobby $0 or Pro $25/mo on render.com/pricing).",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "dashboard": "https://dashboard.render.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "The Render account that runs the three Michigan Salt services (site, sandbox, ops board).",
+      "lastVerified": "2026-11-03",
+      "connects": [],
+      "overlapGroup": null,
+      "notesByProject": {
+        "grey-oak": "The Render account that runs the Grey Oak site and the daily brief site."
+      }
+    },
+    {
+      "id": "render-michigansalt",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "hosting",
+      "name": "Render web service: michigansalt",
+      "short": "Render · site",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 7,
+        "basis": "Render 'starter' instance (0.5 CPU / 512 MB) list price $7/mo, plan read from the Render connector.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (main)",
+        "url": "https://michigansalt.onrender.com",
+        "dashboard": "https://dashboard.render.com/web/srv-dafcmreq1p3s73b7du5g"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Live customer site. Node web service, Ohio region, starter plan, auto-deploys on every commit to main. Last deploy Oct 31 (1:04 PM ET, Purple Power working temperature corrected to -20°F). /health reports the lead webhook is configured. Last deploy Nov 4 (about 6:20 PM ET): Purple Power hero video on the home page, plus an iPhone playback fix.",
+      "lastVerified": "2026-11-05",
+      "connects": [
+        "node-server"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-ms-sandbox",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "hosting",
+      "name": "Render web service: michigansalt-sandbox",
+      "short": "Render · sandbox",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "test",
+      "cost": {
+        "monthly": 7,
+        "basis": "Render 'starter' list price $7/mo (plan from connector).",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (sandbox/bags-50lb)",
+        "url": "https://michigansalt-sandbox.onrender.com",
+        "dashboard": "https://dashboard.render.com/web/srv-dald6fm1egvs73e6gcf0"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Test copy of the site. Since Oct 30 (about 11:30 PM ET deploys) it previews the qbo-checkout work: QuickBooks invoice checkout with pay-method choice and the card fee folded into delivery. On Oct 31 it added local delivery changes (a per-trip minimum, 4 sacks a trip, up to 8 sacks, Affirm removed as a pay choice) and street-address checks with the free US Census Geocoder before any delivered price. Before that (Oct 29) it previewed the shop-pickup Pay now work; the old 50 lb bags sandbox was saved on the sandbox/bags-50lb-archive branch. Paid starter plan. Possible savings: suspend it or move it to the free plan when no preview is needed.",
+      "lastVerified": "2026-11-03",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-ops",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "hosting",
+      "name": "Render web service: michigansalt-ops",
+      "short": "Render · ops",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 7.25,
+        "basis": "Render 'starter' list price $7/mo plus the attached 1 GB disk at $0.25/GB/mo list price (plan and disk both read from the Render connector Nov 3). Actual invoice not checked.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "KITT"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt-ops (main)",
+        "url": "https://michigansalt-ops.onrender.com",
+        "dashboard": "https://dashboard.render.com/web/srv-dafgcsv40ujc73b6f64g"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Order ops board. Node web service, Ohio, starter plan, auto-deploys from main. Since Oct 31 it also relays the order tracker's Refresh button to Vision's on-demand refresh (rate-limited to once a minute). Last deploy Oct 31 (6:07 PM ET). Nov 3: the Render connector now shows a 1 GB persistent disk mounted at /var/data (it showed none on Oct 23). The date it was attached is unconfirmed; the service was last updated Oct 31 (6:07 PM ET). render.yaml still says plan free, but the live service is on starter.",
+      "lastVerified": "2026-11-03",
+      "connects": [
+        "ops-app"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-greyoak-site",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "hosting",
+      "name": "Render static site: greyoak-site-sandbox",
+      "short": "Render · site",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Render static sites are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (greyoak-site-sandbox branch)",
+        "url": "https://greyoakventures.com",
+        "dashboard": "https://dashboard.render.com/static/srv-damigvbm8hqs73d9cih0"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Oct 14.",
+      "lastVerified": "2026-11-03",
+      "connects": [
+        "go-site-pages",
+        "go-walkthrough-page",
+        "go-blueprint-page"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-doghouse-phone",
+      "projects": [
+        "dog-house"
+      ],
+      "layer": "hosting",
+      "name": "Render static site: doghouse-phone",
+      "short": "Dog House demo (same repo)",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Render static sites are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (doghouse-phone branch)",
+        "url": "https://doghouse-phone.onrender.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "The Dog House phone demo also lives on a branch of the Michigan Salt repo (moved off michigansalt.com Sep 11).",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "gh-michigansalt",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "code",
+      "name": "GitHub repo: michigansalt",
+      "short": "GitHub · site repo",
+      "logo": "github",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Free plan (GitHub refused Pages on a private repo, which only Free accounts do). Private repos are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "https://github.com/greyoakventures/michigansalt"
+      },
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/greyoakventures/michigansalt"
+        }
+      ],
+      "confirmed": true,
+      "notes": "Private repo for the Michigan Salt site. Branches: main (live site; Oct 30 the old private VIP price link was switched off), qbo-checkout (Oct 30: checkout that creates a QuickBooks invoice with an instant pay link, a pay-method choice before the price (card, ACH, Affirm, check, cash), and the 2.99% card fee folded into delivery; sandbox only, not live), card-fee-delivery (Oct 30: the card fee change on its own; not live), sandbox/card-fee-plus-pay-now (Oct 30: card fee plus pickup Pay now combined for preview), qbo-invoice (older QuickBooks invoice work, not live), feature/pickup-pay-now (Oct 29: shop-pickup customers choose Pay now through a QuickBooks payment link set by env var PICKUP_PAY_URL, or pay cash at pickup; pickup capped at live stock; not merged or live, previewed on the sandbox), sandbox/bags-50lb (feeds the sandbox server) and sandbox/bags-50lb-archive (old 50 lb bags work), pickup-fix (local pickup work, already merged into main Oct 27), doghouse-phone and greyoak-site-sandbox (other projects).",
+      "lastVerified": "2026-11-03",
+      "connects": [
+        "render-michigansalt",
+        "render-ms-sandbox"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "gh-ops",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "code",
+      "name": "GitHub repo: michigansalt-ops",
+      "short": "GitHub · ops repo",
+      "logo": "github",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Free plan.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "https://github.com/greyoakventures/michigansalt-ops"
+      },
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/greyoakventures/michigansalt-ops"
+        }
+      ],
+      "confirmed": true,
+      "notes": "Private repo for the ops board. Branches: main (live ops board; the inventory branch was merged and went live Oct 28), feature/zapier-qbo-invoice (Oct 29: send each new real order once to Zapier to start an unsent QuickBooks invoice; not merged or live), and feature/qbo-sync-and-delivered-button (Oct 29: QuickBooks-to-board sync, a Picked up/Delivered button with undo, and an unpaid-but-delivered flag; not merged or live). The old inventory branch is still listed.",
+      "lastVerified": "2026-11-03",
+      "connects": [
+        "render-ops"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "gh-actions",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "code",
+      "name": "GitHub Actions: assemble-chunks",
+      "short": "GitHub Actions",
+      "logo": "githubactions",
+      "color": "#2088FF",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "GitHub Free includes some Actions minutes for private repos; usage not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt/.github/workflows/assemble-chunks.yml"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Helper workflow that stitches uploaded file chunks into the site pages and commits them. The real deploy is Render auto-deploy on push to main, with no CI build step.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "frontend",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "frontend",
+      "name": "Static HTML / CSS / JavaScript",
+      "short": "HTML / CSS / JS",
+      "logo": "html5",
+      "color": "#E34F26",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "No cost (plain files served by the site server).",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "Edna",
+          "J. Jonah Jameson"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt/public"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "No framework, no build step. Pages: home, Purple Power, super sacks, for contractors, FAQ, thank-you, privacy, terms (privacy and terms added Oct 22). Self-hosted Satoshi fonts. Edna's ice-and-steel look; J3 copy.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "node-server",
+        "goatcounter"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "node-server",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "backend",
+      "name": "Node.js 20 server (server.mjs)",
+      "short": "Node.js server",
+      "logo": "nodedotjs",
+      "color": "#5FA04E",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Runs inside the michigansalt Render service.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt/server.mjs"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Plain Node http server, not Express. Serves pages plus APIs: /api/quote (price quote), /api/lead (quote/abandon events), /api/request (real order request), /health. Prices and origin are kept server-side in JSON, never sent to the browser. Since Oct 28 the public sack stock shown on the site comes from the ops board's public stock endpoint (server refresh with last-good fallback; browser check with a 2-second timeout), and test order stamps are kept off production. Oct 30: the old private VIP price link was turned off on the live site (mechanism kept, tables emptied). Env var names: LEAD_WEBHOOK_URL, LEAD_WEBHOOK_SECRET, PORT; on the qbo-checkout branch only (not live): QBO_CHECKOUT, QBO_EMAIL_FALLBACK, QBO_PUBLIC_BASE, QBO_TEST_NO_SEND, QBO_TEST_CUSTOMER_ID.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "zippopotam",
+        "osrm",
+        "lead-files",
+        "ops-app"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "zippopotam",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "apis",
+      "name": "Zippopotam.us",
+      "short": "Zippopotam",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free public API.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "url": "https://api.zippopotam.us"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Turns the customer's ZIP into a map point for the freight quote.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "osrm",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "apis",
+      "name": "OSRM routing",
+      "short": "OSRM",
+      "logo": "openstreetmap",
+      "color": "#7EBC6F",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free public demo server.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "url": "https://router.project-osrm.org"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Driving miles for the freight part of the quote. Falls back to a straight-line estimate if it fails. Uses a public demo server with no uptime promise.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "lead-files",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "data",
+      "name": "Lead files on site server (leads/*.json)",
+      "short": "Lead log",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of the michigansalt service.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt/lead.mjs"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Each quote, abandon, and request is written to a JSON file and an inbox log on the site server, then forwarded to ops. No disk is attached, so these files are probably wiped on each deploy (unconfirmed). Ops is the lasting copy.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "ops-app",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "backend",
+      "name": "Ops board app (Express + SQLite)",
+      "short": "Express ops board",
+      "logo": "express",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Runs inside the michigansalt-ops Render service.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "KITT"
+        ],
+        "person": "Nick (views board)"
+      },
+      "lives": {
+        "repo": "michigansalt-ops",
+        "url": "https://michigansalt-ops.onrender.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Receives the lead webhook (POST /webhooks/leads with a shared secret), saves the order, and shows Nick a Kanban: lead > quoted > invoiced > awaiting pay > paid > scheduled > delivered. Admin pages need a token. Has an ops-only finance strip that now figures profit from landed cost per sack (Oct 23). The Paid column now reads 'Paid, confirm funds': Mr. Krabs confirms the deposit cleared before an order moves to scheduled. Admin backup and exact restore (export/import) added Oct 23 so orders can be saved before a redeploy. Live since Oct 28: shop inventory with stock events (/admin/inventory) and a private, key-protected phone inventory page (dark view, refresh button with updated time), plus a public stock endpoint that shares only the available sack count and its time. Holds can now carry a delivery date and note (Oct 28). Env var names: WEBHOOK_SECRET, ADMIN_TOKEN, RESEND_API_KEY, ALERT_FROM, ALERT_TO, DATABASE_PATH.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "sqlite",
+        "resend"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "sqlite",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "data",
+      "name": "SQLite order database",
+      "short": "SQLite",
+      "logo": "sqlite",
+      "color": "#003B57",
+      "status": "live",
+      "cost": {
+        "monthly": 0.25,
+        "basis": "1 GB Render disk at $0.25/GB/mo list price, attached to michigansalt-ops (seen in the Render connector Nov 3). Actual invoice not checked.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt-ops/db.mjs",
+        "dashboard": "DATABASE_PATH /var/data/michigansalt.db"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Orders, abandoned contacts, and supplier invoices in SQLite (better-sqlite3). As of Nov 3 the ops service has a 1 GB persistent Render disk at /var/data, so the database should now survive redeploys (on Oct 23 there was no disk and it was wiped on every redeploy). When the disk was attached, and whether the database was restored onto it, is unconfirmed. The ops board still has a full export and exact restore for backups. The tracker refresh relay also stores its setup file on this disk.",
+      "lastVerified": "2026-11-03",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "resend",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "email",
+      "name": "Resend (order alert email)",
+      "short": "Resend",
+      "logo": "resend",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Resend plan not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "Mr. Mcfeely"
+        ],
+        "person": null
+      },
+      "lives": {
+        "url": "https://resend.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "When a real order request lands, the ops board emails an alert through Resend to the order inbox (default ALERT_TO).",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "gmail-hudsonville"
+      ],
+      "overlapGroup": "email"
+    },
+    {
+      "id": "gmail-hudsonville",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "email",
+      "name": "Gmail order inbox (hudsonville@)",
+      "short": "Gmail inbox",
+      "logo": "gmail",
+      "color": "#EA4335",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Google Workspace plan/seat cost not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Mcfeely"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://mail.google.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Customer-facing inbox for Michigan Salt, where order alerts land. Mr. McFeely watches it.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "email"
+    },
+    {
+      "id": "zapier",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "money",
+      "name": "Zapier (QuickBooks bridge)",
+      "short": "Zapier",
+      "logo": "zapier",
+      "color": "#FF4F00",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free plan per Optimus source map (hudsonville@ account).",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Krabs"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "dashboard": "https://zapier.com/app/zaps"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Connects to QuickBooks Online (1 QBO connection confirmed on the Zapier connector). Used to create one invoice per salt order. The exact Zap steps were not inspected.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "qbo"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "qbo",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "money",
+      "name": "QuickBooks Online",
+      "short": "QuickBooks",
+      "logo": "quickbooks",
+      "color": "#2CA01C",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "QBO subscription tier not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Krabs",
+          "KITT"
+        ],
+        "person": "Nick (approves)"
+      },
+      "lives": {
+        "dashboard": "https://qbo.intuit.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "One invoice per Michigan Salt order, emailed to the customer. Customer pays by QBO pay page, ACH, check, or wire. Salt ships only after Mr. Krabs confirms cleared funds. New Oct 30: Flynn's qbo-checkout branch connects the site straight to QuickBooks through Intuit's API (admin connect page) so each web order creates its own invoice with an instant pay link and a Homeworks copy. It runs only on the sandbox server and is not live yet. The older qbo-invoice branch is not live either.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "invoicing"
+    },
+    {
+      "id": "homeworks",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "money",
+      "name": "Homeworks",
+      "short": "Homeworks",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Homeworks subscription not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "KITT",
+          "Mr. Krabs"
+        ],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Holds Michigan Salt customers and past salt sales. The ops README and Oct 3 tech doc still say Homeworks issues salt invoices. That is outdated, since invoicing now runs through QuickBooks.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "invoicing"
+    },
+    {
+      "id": "stripe",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "money",
+      "name": "Stripe",
+      "short": "Stripe",
+      "logo": "stripe",
+      "color": "#635BFF",
+      "status": "not used",
+      "cost": {
+        "monthly": 0,
+        "basis": "No monthly fee on Stripe's standard plan; per-payment fees only. Not used by this site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Krabs"
+        ],
+        "person": "unconfirmed"
+      },
+      "lives": {
+        "dashboard": "https://dashboard.stripe.com"
+      },
+      "links": [],
+      "confirmed": false,
+      "notes": "Not on michigansalt.com, so customers never pay by card on the site. The connected Stripe account has 0 products. Who owns it and what it will be used for is unconfirmed. Stripe on the site is planned only after the Stripe Capital loan is paid off.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "invoicing"
+    },
+    {
+      "id": "goatcounter",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "analytics",
+      "name": "GoatCounter",
+      "short": "GoatCounter",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free plan per Oct 3 tech doc.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "dashboard": "https://michigansalt.goatcounter.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Privacy-friendly page counts on every Michigan Salt page. Replaced Plausible on Oct 11.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "facebook-leads",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "apis",
+      "name": "Facebook leads",
+      "short": "Facebook leads",
+      "logo": "facebook",
+      "color": "#0866FF",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Ads spend/plan not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Mcfeely"
+        ],
+        "person": "Nick (approves replies)"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": false,
+      "notes": "Per the source map, salt leads also come in from Facebook, and Nick approves replies. Which page and how replies are routed is unconfirmed.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "box-backup",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "data",
+      "name": "Grok Bot box order backup",
+      "short": "Box backup",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of the Grok Bot box.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [
+          "Mr. Krabs",
+          "KITT"
+        ],
+        "person": null
+      },
+      "lives": {
+        "dashboard": "/workspace/ms-orders.json (box)"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "A copy of orders kept on the shared Grok Bot box.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "census-geocoder",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "apis",
+      "name": "US Census Geocoder",
+      "short": "Census Geocoder",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "test",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free public government API.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": null
+      },
+      "lives": {
+        "repo": "michigansalt (sandbox/bags-50lb)",
+        "url": "https://geocoding.geo.census.gov"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Added Oct 31 on the sandbox only, not live. Checks the customer's street address before any delivered price; no match or a ZIP/state mismatch means no price and a message to call. Matched coordinates replace the ZIP center for mileage.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "ms-order-tracker",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "data",
+      "name": "Michigan Salt order tracker (your board + customer pages)",
+      "short": "Order tracker",
+      "logo": "",
+      "color": "#6B2FA0",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Static pages on Vision's free GitHub Pages site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Vision"
+        ],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Added Oct 30. An unlisted board showing every order and its current step, plus a customer page per order (copy link on each card) that refreshes itself every 60 seconds. Michigan Salt branding. Order data comes from Homeworks and QuickBooks emails plus updates from the Michigan Salt group and Optimus Prime; Vision refreshes it Mon-Sat around 7 AM, noon, and 5 PM ET, and since Oct 31 a Refresh button on the board runs a full recheck on demand (sent through the ops server to a Vision webhook routine). Separate from the ops board on Render.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "homeworks",
+        "qbo",
+        "render-ops"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "vision-pages",
+      "projects": [
+        "shared"
+      ],
+      "layer": "code",
+      "name": "GitHub Pages: Vision (this site)",
+      "short": "This page",
+      "logo": "githubpages",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Pages is free for public repos.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Vision"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "https://github.com/greyoakventures/vision"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "This visual. The repo is public because GitHub Free does not allow Pages from a private repo. The pages are marked noindex and robots.txt blocks crawlers. Data lives in data/stack.json, refreshed daily by Vision.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-domain",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "edge",
+      "name": "greyoakventures.com",
+      "short": "Porkbun DNS",
+      "logo": "porkbun",
+      "color": "#EF7878",
+      "status": "live",
+      "cost": {
+        "monthly": 0.92,
+        "basis": "Porkbun public .com renewal list price $11.08/yr (Porkbun pricing API). Actual invoice not checked.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://greyoakventures.com",
+        "dashboard": "https://porkbun.com/account/domainsSpeedy"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Registered and DNS at Porkbun (nameservers *.ns.porkbun.com). Apex A records point to Render; www CNAME greyoak-site-sandbox.onrender.com. MX smtp.google.com, SPF for Google, Google DKIM key, DMARC set to p=none (monitor only). All checked by DNS lookup.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "go-cdn"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-cdn",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "edge",
+      "name": "Render edge / CDN (Cloudflare)",
+      "short": "Cloudflare CDN",
+      "logo": "cloudflare",
+      "color": "#F38020",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Included with Render.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Render (vendor)"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Live headers show server: cloudflare in front of the Render static site. This is Render's built-in CDN and TLS.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "render-greyoak-site"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-site-pages",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "frontend",
+      "name": "Static HTML / CSS / JS (home page)",
+      "short": "Home page",
+      "logo": "html5",
+      "color": "#E34F26",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Plain files on the free static site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "Edna",
+          "J. Jonah Jameson"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (greyoak-site-sandbox branch)",
+        "url": "https://greyoakventures.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "One-page site: stacked logo, email signup form, footer. No framework, no build step. Edna design, J3 copy.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "formsubmit",
+        "go-goatcounter"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-walkthrough-page",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "frontend",
+      "name": "Private Walkthrough page",
+      "short": "Walkthrough page",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of the static site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "Edna",
+          "J. Jonah Jameson"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (greyoak-site-sandbox branch)"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Unlisted, noindex page for The One-Day Walkthrough offer, with a request form. A short /walkthrough URL redirects to it (added Oct 14). Not linked from the home page.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "formsubmit",
+        "go-goatcounter"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-blueprint-page",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "frontend",
+      "name": "Private Blueprint page (One-Day AI Blueprint)",
+      "short": "Blueprint page",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "paused",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of the static site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (greyoak-site-sandbox branch)"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Unlisted, noindex invite-request page for the One-Day AI Blueprint event, with an invitation code field. The event is on hold.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "formsubmit"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "formsubmit",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "apis",
+      "name": "FormSubmit",
+      "short": "FormSubmit",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "FormSubmit is a free service (formsubmit.co: 'Setup is easy and free').",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://formsubmit.co"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Receives all three forms (home signup, Walkthrough request, Blueprint invite) and emails each one to Nick as a table. The target address is hidden in the form code. Spam trap field, no captcha.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "go-gmail"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-workspace",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "email",
+      "name": "Google Workspace (greyoakventures.com)",
+      "short": "Google Workspace",
+      "logo": "google",
+      "color": "#4285F4",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Workspace plan not checked. Google lists booking pages for Business Standard and up ($14/user/mo list), so the plan is probably Standard or higher (unconfirmed).",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://admin.google.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Workspace account for the domain, confirmed by MX, SPF, and DKIM records. nick@greyoakventures.com is the primary email and calendar.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "google"
+    },
+    {
+      "id": "go-gmail",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "email",
+      "name": "Gmail: nick@greyoakventures.com",
+      "short": "Gmail",
+      "logo": "gmail",
+      "color": "#EA4335",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of Google Workspace.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://mail.google.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Primary Grey Oak inbox. FormSubmit delivers 'New Walkthrough request' emails here. Labels in use: 'Walkthrough auto-replied' and 'Walkthrough Nick alerted'.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "go-autoreply"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-autoreply",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "email",
+      "name": "Walkthrough auto-reply routine",
+      "short": "Auto-reply",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "No separate paid tool found. The funnel plan describes it as a Grok Bot routine (unconfirmed).",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "When a 'New Walkthrough request' email lands, an automated reply ('Your Walkthrough request') goes out from nick@greyoakventures.com and the thread is labeled. Tested Oct 16. Which bot runs it, and the routine's code, are unconfirmed. A 5-step follow-up email series is drafted but not launched.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "go-calendar"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-calendar",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "email",
+      "name": "Google Calendar appointment schedule",
+      "short": "Booking calendar",
+      "logo": "googlecalendar",
+      "color": "#4285F4",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of Google Workspace.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [
+          "Leslie"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://calendar.google.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "'Grey Oak Ventures: Walkthrough Call' booking page. Bookings land on the Grey Oak calendar (first one booked Oct 16). Leslie owns Nick's calendars.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-drive",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "data",
+      "name": "Google Drive (greyoakventures@gmail.com)",
+      "short": "Drive (signup acct)",
+      "logo": "googledrive",
+      "color": "#1FA463",
+      "status": "live",
+      "cost": {
+        "monthly": null,
+        "basis": "Storage plan on the signup account not checked.",
+        "kind": "unknown"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://drive.google.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "The Grey Oak sheets and brand files sit on the greyoakventures@gmail.com Drive. That account is meant only for website and service signups. Moving them to nick@greyoakventures.com was proposed, not done.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "google"
+    },
+    {
+      "id": "go-prospects",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "data",
+      "name": "Google Sheet: Prospect Tracker (PRIVATE)",
+      "short": "Prospect Tracker",
+      "logo": "googlesheets",
+      "color": "#34A853",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of Google Drive.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Private prospect list for outreach. Last edited Oct 22. No real CRM yet; this sheet is the list.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "crm"
+    },
+    {
+      "id": "go-oldcrm",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "data",
+      "name": "Google Sheet: Side Hustle CRM",
+      "short": "Old CRM sheet",
+      "logo": "googlesheets",
+      "color": "#34A853",
+      "status": "old",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of Google Drive.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": false,
+      "notes": "Older CRM sheet (last edited Jul 30). Whether it is still used is unconfirmed. It overlaps with the Prospect Tracker.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": "crm"
+    },
+    {
+      "id": "go-blueprint-sheets",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "data",
+      "name": "Blueprint sheets (venues, P&L, invite codes)",
+      "short": "Blueprint sheets",
+      "logo": "googlesheets",
+      "color": "#34A853",
+      "status": "paused",
+      "cost": {
+        "monthly": 0,
+        "basis": "Part of Google Drive.",
+        "kind": "included"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Venue Tracker, P&L Model, and QR / invite-code sheets for the One-Day AI Blueprint. Event on hold.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-stripe",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "money",
+      "name": "Stripe payment link (Blueprint)",
+      "short": "Stripe (planned)",
+      "logo": "stripe",
+      "color": "#635BFF",
+      "status": "paused",
+      "cost": {
+        "monthly": 0,
+        "basis": "Nothing set up yet.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Planned for Blueprint tickets. Not created, price not set. No money flows through Grey Oak yet.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-goatcounter",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "analytics",
+      "name": "GoatCounter (greyoak)",
+      "short": "GoatCounter",
+      "logo": "",
+      "color": "#6B7280",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Free plan per the Oct 3 tech doc.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "dashboard": "https://greyoak.goatcounter.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Page counts on the home, Walkthrough, and Blueprint pages (added Oct 11).",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-gh-site",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "code",
+      "name": "GitHub: michigansalt repo, greyoak-site-sandbox branch",
+      "short": "GitHub · site branch",
+      "logo": "github",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Free plan.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "https://github.com/greyoakventures/michigansalt/tree/greyoak-site-sandbox"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to that branch auto-deploys greyoakventures.com. Last change Oct 14.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "render-greyoak-site"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-tracker-demo",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "frontend",
+      "name": "Order tracker demo (sample data)",
+      "short": "Tracker demo",
+      "logo": "",
+      "color": "#6B2FA0",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Static pages on Vision's free GitHub Pages site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Vision"
+        ],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Added Oct 30. A copy of the Michigan Salt order tracker board and customer pages filled with made-up sample customers (Purple Power only), for showing Walkthrough prospects the kind of order tracking Grey Oak can build. Unlisted.",
+      "lastVerified": "2026-11-02",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "go-gh-brief",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "code",
+      "name": "GitHub: daily-brief repo",
+      "short": "GitHub · brief repo",
+      "logo": "github",
+      "color": "#353b44",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Free plan.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "J. Jonah Jameson"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "https://github.com/greyoakventures/daily-brief"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Private repo for the daily AI briefings site.",
+      "lastVerified": "2026-11-02",
+      "connects": [
+        "render-daily-brief"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-daily-brief",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "hosting",
+      "name": "Render static site: daily-brief",
+      "short": "Render · daily brief",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Render static sites are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn",
+          "J. Jonah Jameson"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "daily-brief (master)",
+        "url": "https://daily-brief-5dnm.onrender.com",
+        "dashboard": "https://dashboard.render.com/static/srv-db0geg9srm7s73fg7tcg"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Daily AI briefings site (noindex), listed under Grey Oak in the source map. Auto-deploys from master; last updated Nov 2.",
+      "lastVerified": "2026-11-03",
+      "connects": [],
+      "overlapGroup": null
+    },
+    {
+      "id": "ms-supplier-tracker",
+      "projects": [
+        "michigan-salt"
+      ],
+      "layer": "data",
+      "name": "Supplier truckload tracker (private, passcode)",
+      "short": "Truck tracker",
+      "logo": "",
+      "color": "#6B2FA0",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Static pages on Vision's free GitHub Pages site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Vision"
+        ],
+        "person": "Nick"
+      },
+      "lives": {},
+      "links": [],
+      "confirmed": true,
+      "notes": "Added Nov 2. Tracks each truckload on order from the supplier, with an owner view and a limited view for the supplier contact. Both views are encrypted in the page itself and each needs its own passcode, because they show customer contacts and addresses; the passcodes are stored only on the box and never in chat or the repo. Each view has a Refresh button. The limited view never shows money or customer payments. Source data is a file on the box and is rebuilt into the encrypted pages. A first version briefly exposed contact details in the public repo history on Nov 2 before encryption was added (history not yet rewritten; unconfirmed whether that matters).",
+      "lastVerified": "2026-11-03",
+      "connects": [],
+      "overlapGroup": null
+    }
+  ],
+  "bots": [
+    {
+      "id": "nick",
+      "name": "Nick",
+      "role": "Owner",
+      "kind": "person",
+      "touches": [
+        "qbo",
+        "ops-app",
+        "gmail-hudsonville",
+        "facebook-leads",
+        "go-gmail",
+        "go-calendar",
+        "go-prospects",
+        "go-workspace"
+      ],
+      "confirmed": true,
+      "notes": "Approves invoices, Facebook replies, and anything public."
+    },
+    {
+      "id": "optimus",
+      "name": "Optimus Prime",
+      "role": "Coordinator",
+      "projects": [
+        "shared",
+        "grey-oak"
+      ],
+      "touches": [],
+      "confirmed": true,
+      "notes": "Coordinates Grey Oak work (per source map)."
+    },
+    {
+      "id": "flynn",
+      "name": "Flynn",
+      "role": "Website developer",
+      "touches": [
+        "gh-michigansalt",
+        "gh-ops",
+        "render-michigansalt",
+        "render-ms-sandbox",
+        "render-ops",
+        "frontend",
+        "node-server",
+        "ops-app",
+        "go-domain",
+        "go-site-pages",
+        "go-walkthrough-page",
+        "go-blueprint-page",
+        "formsubmit",
+        "go-goatcounter",
+        "go-gh-site",
+        "go-gh-brief",
+        "render-daily-brief",
+        "render-greyoak-site"
+      ],
+      "confirmed": true,
+      "notes": "Wrote and ships the site and ops board (commits in the repo history)."
+    },
+    {
+      "id": "edna",
+      "name": "Edna",
+      "role": "Design",
+      "touches": [
+        "frontend",
+        "go-site-pages",
+        "go-walkthrough-page"
+      ],
+      "confirmed": true,
+      "notes": "Ice-and-steel look and copy passes (named in commits)."
+    },
+    {
+      "id": "j3",
+      "name": "J. Jonah Jameson",
+      "role": "Copy",
+      "touches": [
+        "frontend",
+        "go-site-pages",
+        "go-walkthrough-page",
+        "go-gh-brief",
+        "render-daily-brief"
+      ],
+      "confirmed": true,
+      "notes": "Page copy (per site README)."
+    },
+    {
+      "id": "kitt",
+      "name": "KITT",
+      "role": "Ops",
+      "touches": [
+        "ops-app",
+        "homeworks",
+        "qbo"
+      ],
+      "confirmed": true,
+      "notes": "Order ops and invoice drafting (per source map)."
+    },
+    {
+      "id": "krabs",
+      "name": "Mr. Krabs",
+      "role": "Money",
+      "touches": [
+        "qbo",
+        "zapier",
+        "stripe",
+        "box-backup"
+      ],
+      "confirmed": true,
+      "notes": "QuickBooks invoices; confirms cleared funds before salt ships."
+    },
+    {
+      "id": "mcfeely",
+      "name": "Mr. Mcfeely",
+      "role": "Email",
+      "touches": [
+        "gmail-hudsonville",
+        "resend"
+      ],
+      "confirmed": true,
+      "notes": "Watches the hudsonville@ inbox where order alerts land."
+    },
+    {
+      "id": "ms-room",
+      "name": "Michigan Salt room",
+      "role": "Project room",
+      "projects": [],
+      "touches": [],
+      "confirmed": false,
+      "notes": "Where Michigan Salt work is discussed. Whether this is a separate bot, and what it owns, is unconfirmed."
+    },
+    {
+      "id": "docbrown",
+      "name": "Doc Brown",
+      "role": "Software engineer",
+      "projects": [
+        "log3a"
+      ],
+      "touches": [],
+      "confirmed": true,
+      "notes": "Software engineer."
+    },
+    {
+      "id": "leslie",
+      "name": "Leslie",
+      "role": "Calendar",
+      "projects": [],
+      "touches": [
+        "go-calendar"
+      ],
+      "confirmed": true,
+      "notes": "Owns Nick's Google Calendars, including Grey Oak (per source map)."
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "role": "Visuals",
+      "projects": [
+        "shared"
+      ],
+      "touches": [
+        "vision-pages",
+        "ms-order-tracker",
+        "go-tracker-demo"
+      ],
+      "confirmed": true,
+      "notes": "Builds and refreshes this page daily."
+    }
+  ],
+  "flows": {
+    "grey-oak": [
+      {
+        "step": 1,
+        "title": "Visit",
+        "icon": "globe",
+        "components": [
+          "go-domain",
+          "go-cdn",
+          "render-greyoak-site",
+          "go-walkthrough-page",
+          "go-goatcounter"
+        ],
+        "detail": "A prospect opens the private Walkthrough link. Porkbun DNS points to Render, Render's CDN serves the page, and GoatCounter counts the visit."
+      },
+      {
+        "step": 2,
+        "title": "Request",
+        "icon": "send",
+        "components": [
+          "go-walkthrough-page",
+          "formsubmit"
+        ],
+        "detail": "They fill in the Walkthrough request form. FormSubmit receives it."
+      },
+      {
+        "step": 3,
+        "title": "Alert",
+        "icon": "mail",
+        "components": [
+          "formsubmit",
+          "go-gmail"
+        ],
+        "detail": "FormSubmit emails a 'New Walkthrough request' table to nick@greyoakventures.com."
+      },
+      {
+        "step": 4,
+        "title": "Auto-reply",
+        "icon": "send",
+        "components": [
+          "go-autoreply",
+          "go-gmail"
+        ],
+        "detail": "An automatic reply goes out from nick@greyoakventures.com and the thread gets labeled."
+      },
+      {
+        "step": 5,
+        "title": "Book",
+        "icon": "calc",
+        "components": [
+          "go-calendar"
+        ],
+        "detail": "The prospect picks a time on the Walkthrough Call booking page, and it lands on the Grey Oak calendar."
+      },
+      {
+        "step": 6,
+        "title": "Walkthrough",
+        "icon": "truck",
+        "components": [
+          "go-prospects"
+        ],
+        "detail": "Nick does the on-site day and follows up by hand. The follow-up email series is drafted but not launched."
+      }
     ],
-    "detail": "Customer opens michigansalt.com. Porkbun DNS points to Render, Render's CDN serves the static pages, and GoatCounter counts the visit."
-   },
-   {
-    "step": 2,
-    "title": "Quote",
-    "icon": "calc",
-    "components": [
-     "node-server",
-     "zippopotam",
-     "osrm"
-    ],
-    "detail": "Customer enters address, sack count, and forks. The server turns the ZIP into a map point, gets driving miles from OSRM, and returns one all-in delivered price."
-   },
-   {
-    "step": 3,
-    "title": "Request",
-    "icon": "send",
-    "components": [
-     "node-server",
-     "lead-files",
-     "ops-app",
-     "sqlite"
-    ],
-    "detail": "Request this load. The site saves the lead and forwards it with a shared secret to the ops board, which saves it in SQLite."
-   },
-   {
-    "step": 4,
-    "title": "Alert",
-    "icon": "mail",
-    "components": [
-     "resend",
-     "gmail-hudsonville"
-    ],
-    "detail": "Ops emails an order alert through Resend to the hudsonville@ inbox (watched by Mr. McFeely)."
-   },
-   {
-    "step": 5,
-    "title": "Invoice",
-    "icon": "doc",
-    "components": [
-     "zapier",
-     "qbo"
-    ],
-    "detail": "An invoice is created in QuickBooks Online through Zapier and emailed to the customer. Nick approves."
-   },
-   {
-    "step": 6,
-    "title": "Pay",
-    "icon": "money",
-    "components": [
-     "qbo"
-    ],
-    "detail": "Customer pays by QBO pay page, ACH, check, or wire. No card payments on the site."
-   },
-   {
-    "step": 7,
-    "title": "Ship",
-    "icon": "truck",
-    "components": [
-     "ops-app"
-    ],
-    "detail": "Mr. Krabs confirms cleared funds, then the truck is scheduled. The ops board moves the order to paid, scheduled, and delivered."
-   }
+    "michigan-salt": [
+      {
+        "step": 1,
+        "title": "Visit",
+        "icon": "globe",
+        "components": [
+          "ms-domain",
+          "cloudflare-edge",
+          "render-michigansalt",
+          "frontend",
+          "goatcounter"
+        ],
+        "detail": "Customer opens michigansalt.com. Porkbun DNS points to Render, Render's CDN serves the static pages, and GoatCounter counts the visit."
+      },
+      {
+        "step": 2,
+        "title": "Quote",
+        "icon": "calc",
+        "components": [
+          "node-server",
+          "zippopotam",
+          "osrm"
+        ],
+        "detail": "Customer enters address, sack count, and forks. The server turns the ZIP into a map point, gets driving miles from OSRM, and returns one all-in delivered price."
+      },
+      {
+        "step": 3,
+        "title": "Request",
+        "icon": "send",
+        "components": [
+          "node-server",
+          "lead-files",
+          "ops-app",
+          "sqlite"
+        ],
+        "detail": "Request this load. The site saves the lead and forwards it with a shared secret to the ops board, which saves it in SQLite."
+      },
+      {
+        "step": 4,
+        "title": "Alert",
+        "icon": "mail",
+        "components": [
+          "resend",
+          "gmail-hudsonville"
+        ],
+        "detail": "Ops emails an order alert through Resend to the hudsonville@ inbox (watched by Mr. McFeely)."
+      },
+      {
+        "step": 5,
+        "title": "Invoice",
+        "icon": "doc",
+        "components": [
+          "zapier",
+          "qbo"
+        ],
+        "detail": "An invoice is created in QuickBooks Online through Zapier and emailed to the customer. Nick approves."
+      },
+      {
+        "step": 6,
+        "title": "Pay",
+        "icon": "money",
+        "components": [
+          "qbo"
+        ],
+        "detail": "Customer pays by QBO pay page, ACH, check, or wire. No card payments on the site."
+      },
+      {
+        "step": 7,
+        "title": "Ship",
+        "icon": "truck",
+        "components": [
+          "ops-app"
+        ],
+        "detail": "Mr. Krabs confirms cleared funds, then the truck is scheduled. The ops board moves the order to paid, scheduled, and delivered."
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-11-24",
+      "project": "michigan-salt",
+      "text": "Live site: shop pickup price now $305 per sack (was $312). Pricing change only; no new tool or cost"
+    },
+    {
+      "date": "2026-12-04",
+      "project": "grey-oak",
+      "text": "Google Calendar booking page renamed \"Meet with Nick Davidson\" and now set to meet in person (30 min slots, Mon-Fri 9am-4pm ET). Same free tool, no cost change"
+    },
+    {
+      "date": "2026-11-22",
+      "project": "michigan-salt",
+      "text": "Live site: delivery quotes now cover Kentucky and Tennessee, and local delivery radius is 100 miles with the trailer fee hidden. Same site server, no new tool or cost"
+    },
+    {
+      "date": "2026-11-04",
+      "project": "michigan-salt",
+      "text": "Live site: Purple Power hero video added to the home page (loads after the page, skipped on slow or data-saver connections), with an iPhone fix for Low Power Mode. No new tool or cost; the same site server now also serves video files"
+    },
+    {
+      "date": "2026-11-03",
+      "project": "michigan-salt",
+      "text": "Ops board server now has a 1 GB persistent disk (about $0.25/mo list), so its orders database should survive redeploys; the date it was added is unconfirmed"
+    },
+    {
+      "date": "2026-11-02",
+      "project": "michigan-salt",
+      "text": "New: private truckload tracker for supplier loads on order, with an owner view and a limited view, each behind its own passcode (free, GitHub Pages)"
+    },
+    {
+      "date": "2026-10-31",
+      "project": "michigan-salt",
+      "text": "Order tracker: new Refresh button runs a full recheck on demand, relayed through the ops server"
+    },
+    {
+      "date": "2026-10-31",
+      "project": "michigan-salt",
+      "text": "Live site: Purple Power working temperature corrected to -20°F everywhere"
+    },
+    {
+      "date": "2026-10-31",
+      "project": "michigan-salt",
+      "text": "New on the sandbox only: street-address check with the free US Census Geocoder before any delivered price; not live yet"
+    },
+    {
+      "date": "2026-10-31",
+      "project": "michigan-salt",
+      "text": "Sandbox: local delivery now has a per-trip minimum, 4 sacks a trip, up to 8 sacks; Affirm removed as a pay choice; not live yet"
+    },
+    {
+      "date": "2026-10-30",
+      "project": "michigan-salt",
+      "text": "New: order tracker for your orders, with a board and a self-updating page for each customer (unlisted, free on GitHub Pages)"
+    },
+    {
+      "date": "2026-10-30",
+      "project": "michigan-salt",
+      "text": "Site: QuickBooks checkout built on a branch (invoice with instant pay link, pay-method choice, card fee folded into delivery), previewed on the sandbox server; not live yet"
+    },
+    {
+      "date": "2026-10-30",
+      "project": "michigan-salt",
+      "text": "Live site: the old private VIP price link was switched off"
+    },
+    {
+      "date": "2026-10-30",
+      "project": "grey-oak",
+      "text": "New: order tracker demo with sample customers, for showing Walkthrough prospects"
+    },
+    {
+      "date": "2026-10-29",
+      "project": "michigan-salt",
+      "text": "Site: shop-pickup Pay now option built on a branch (QuickBooks payment link or cash at pickup), previewed on the sandbox server; not live yet"
+    },
+    {
+      "date": "2026-10-29",
+      "project": "michigan-salt",
+      "text": "Ops board: two new branches in progress, not live yet: send new orders to Zapier for a QuickBooks invoice, and QuickBooks sync with a Picked up/Delivered button"
+    },
+    {
+      "date": "2026-10-28",
+      "project": "michigan-salt",
+      "text": "Ops board: shop inventory went live, with your private phone inventory page and holds that carry a delivery date"
+    },
+    {
+      "date": "2026-10-28",
+      "project": "michigan-salt",
+      "text": "Site stock count now follows the ops board automatically"
+    },
+    {
+      "date": "2026-10-27",
+      "project": "michigan-salt",
+      "text": "Local pickup at the Allendale shop added to the order form, with sack stock limits from one stock settings file"
+    },
+    {
+      "date": "2026-10-27",
+      "project": "michigan-salt",
+      "text": "Price table, product markup, and the public price list now generate from one prices file (new build-prices script)"
+    },
+    {
+      "date": "2026-10-27",
+      "project": "michigan-salt",
+      "text": "Ops board: shop inventory page built on a separate branch, not live yet"
+    },
+    {
+      "date": "2026-10-23",
+      "project": "michigan-salt",
+      "text": "Ops board: profit from landed cost per sack, backup and exact restore, Paid column now says confirm funds"
+    },
+    {
+      "date": "2026-10-16",
+      "project": "grey-oak",
+      "text": "First Walkthrough call booked via the Google Calendar booking page; auto-reply tested"
+    },
+    {
+      "date": "2026-10-14",
+      "project": "grey-oak",
+      "text": "Short /walkthrough URL redirects to the private Walkthrough page"
+    },
+    {
+      "date": "2026-10-11",
+      "project": "grey-oak",
+      "text": "GoatCounter added to home, Walkthrough, and Blueprint pages"
+    },
+    {
+      "date": "2026-10-10",
+      "project": "grey-oak",
+      "text": "Private Walkthrough page added (noindex)"
+    },
+    {
+      "date": "2026-10-08",
+      "project": "grey-oak",
+      "text": "Blueprint page: invitation code prefilled from link"
+    },
+    {
+      "date": null,
+      "project": "grey-oak",
+      "text": "One-Day AI Blueprint put on hold"
+    },
+    {
+      "date": null,
+      "project": "grey-oak",
+      "text": "Walkthrough follow-up email series drafted (not launched)"
+    },
+    {
+      "date": "2026-10-22",
+      "project": "michigan-salt",
+      "text": "Privacy and Terms pages added; Satoshi fonts restored"
+    },
+    {
+      "date": "2026-10-22",
+      "project": "vision",
+      "text": "Michigan Salt tab redesigned: one calm stack diagram"
+    },
+    {
+      "date": "2026-10-21",
+      "project": "michigan-salt",
+      "text": "VIP 44-sack order fix; driver notes form removed"
+    },
+    {
+      "date": "2026-10-11",
+      "project": "michigan-salt",
+      "text": "Analytics: Plausible replaced by GoatCounter"
+    },
+    {
+      "date": null,
+      "project": "michigan-salt",
+      "text": "Invoicing moved to QuickBooks Online via Zapier; Intuit custom app dropped (date unconfirmed)"
+    },
+    {
+      "date": "2026-09-22",
+      "project": "michigan-salt",
+      "text": "Sandbox service (50 lb bags) last changed"
+    },
+    {
+      "date": "2026-09-11",
+      "project": "michigan-salt",
+      "text": "Ops board finance strip added"
+    }
   ]
- },
- "changes": [
-  {
-   "date": "2026-11-22",
-   "project": "michigan-salt",
-   "text": "Live site: delivery quotes now cover Kentucky and Tennessee, and local delivery radius is 100 miles with the trailer fee hidden. Same site server, no new tool or cost"
-  },
-  {
-   "date": "2026-11-04",
-   "project": "michigan-salt",
-   "text": "Live site: Purple Power hero video added to the home page (loads after the page, skipped on slow or data-saver connections), with an iPhone fix for Low Power Mode. No new tool or cost; the same site server now also serves video files"
-  },
-  {
-   "date": "2026-11-03",
-   "project": "michigan-salt",
-   "text": "Ops board server now has a 1 GB persistent disk (about $0.25/mo list), so its orders database should survive redeploys; the date it was added is unconfirmed"
-  },
-  {
-   "date": "2026-11-02",
-   "project": "michigan-salt",
-   "text": "New: private truckload tracker for supplier loads on order, with an owner view and a limited view, each behind its own passcode (free, GitHub Pages)"
-  },
-  {
-   "date": "2026-10-31",
-   "project": "michigan-salt",
-   "text": "Order tracker: new Refresh button runs a full recheck on demand, relayed through the ops server"
-  },
-  {
-   "date": "2026-10-31",
-   "project": "michigan-salt",
-   "text": "Live site: Purple Power working temperature corrected to -20°F everywhere"
-  },
-  {
-   "date": "2026-10-31",
-   "project": "michigan-salt",
-   "text": "New on the sandbox only: street-address check with the free US Census Geocoder before any delivered price; not live yet"
-  },
-  {
-   "date": "2026-10-31",
-   "project": "michigan-salt",
-   "text": "Sandbox: local delivery now has a per-trip minimum, 4 sacks a trip, up to 8 sacks; Affirm removed as a pay choice; not live yet"
-  },
-  {
-   "date": "2026-10-30",
-   "project": "michigan-salt",
-   "text": "New: order tracker for your orders, with a board and a self-updating page for each customer (unlisted, free on GitHub Pages)"
-  },
-  {
-   "date": "2026-10-30",
-   "project": "michigan-salt",
-   "text": "Site: QuickBooks checkout built on a branch (invoice with instant pay link, pay-method choice, card fee folded into delivery), previewed on the sandbox server; not live yet"
-  },
-  {
-   "date": "2026-10-30",
-   "project": "michigan-salt",
-   "text": "Live site: the old private VIP price link was switched off"
-  },
-  {
-   "date": "2026-10-30",
-   "project": "grey-oak",
-   "text": "New: order tracker demo with sample customers, for showing Walkthrough prospects"
-  },
-  {
-   "date": "2026-10-29",
-   "project": "michigan-salt",
-   "text": "Site: shop-pickup Pay now option built on a branch (QuickBooks payment link or cash at pickup), previewed on the sandbox server; not live yet"
-  },
-  {
-   "date": "2026-10-29",
-   "project": "michigan-salt",
-   "text": "Ops board: two new branches in progress, not live yet: send new orders to Zapier for a QuickBooks invoice, and QuickBooks sync with a Picked up/Delivered button"
-  },
-  {
-   "date": "2026-10-28",
-   "project": "michigan-salt",
-   "text": "Ops board: shop inventory went live, with your private phone inventory page and holds that carry a delivery date"
-  },
-  {
-   "date": "2026-10-28",
-   "project": "michigan-salt",
-   "text": "Site stock count now follows the ops board automatically"
-  },
-  {
-   "date": "2026-10-27",
-   "project": "michigan-salt",
-   "text": "Local pickup at the Allendale shop added to the order form, with sack stock limits from one stock settings file"
-  },
-  {
-   "date": "2026-10-27",
-   "project": "michigan-salt",
-   "text": "Price table, product markup, and the public price list now generate from one prices file (new build-prices script)"
-  },
-  {
-   "date": "2026-10-27",
-   "project": "michigan-salt",
-   "text": "Ops board: shop inventory page built on a separate branch, not live yet"
-  },
-  {
-   "date": "2026-10-23",
-   "project": "michigan-salt",
-   "text": "Ops board: profit from landed cost per sack, backup and exact restore, Paid column now says confirm funds"
-  },
-  {
-   "date": "2026-10-16",
-   "project": "grey-oak",
-   "text": "First Walkthrough call booked via the Google Calendar booking page; auto-reply tested"
-  },
-  {
-   "date": "2026-10-14",
-   "project": "grey-oak",
-   "text": "Short /walkthrough URL redirects to the private Walkthrough page"
-  },
-  {
-   "date": "2026-10-11",
-   "project": "grey-oak",
-   "text": "GoatCounter added to home, Walkthrough, and Blueprint pages"
-  },
-  {
-   "date": "2026-10-10",
-   "project": "grey-oak",
-   "text": "Private Walkthrough page added (noindex)"
-  },
-  {
-   "date": "2026-10-08",
-   "project": "grey-oak",
-   "text": "Blueprint page: invitation code prefilled from link"
-  },
-  {
-   "date": null,
-   "project": "grey-oak",
-   "text": "One-Day AI Blueprint put on hold"
-  },
-  {
-   "date": null,
-   "project": "grey-oak",
-   "text": "Walkthrough follow-up email series drafted (not launched)"
-  },
-  {
-   "date": "2026-10-22",
-   "project": "michigan-salt",
-   "text": "Privacy and Terms pages added; Satoshi fonts restored"
-  },
-  {
-   "date": "2026-10-22",
-   "project": "vision",
-   "text": "Michigan Salt tab redesigned: one calm stack diagram"
-  },
-  {
-   "date": "2026-10-21",
-   "project": "michigan-salt",
-   "text": "VIP 44-sack order fix; driver notes form removed"
-  },
-  {
-   "date": "2026-10-11",
-   "project": "michigan-salt",
-   "text": "Analytics: Plausible replaced by GoatCounter"
-  },
-  {
-   "date": null,
-   "project": "michigan-salt",
-   "text": "Invoicing moved to QuickBooks Online via Zapier; Intuit custom app dropped (date unconfirmed)"
-  },
-  {
-   "date": "2026-09-22",
-   "project": "michigan-salt",
-   "text": "Sandbox service (50 lb bags) last changed"
-  },
-  {
-   "date": "2026-09-11",
-   "project": "michigan-salt",
-   "text": "Ops board finance strip added"
-  }
- ]
 }
