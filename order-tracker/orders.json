@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T09:21:16-05:00",
+  "updatedAt": "2026-12-05T09:23:43-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -257,10 +257,10 @@
         "scheduled": "2026-12-05"
       },
       "next": {
-        "label": "Pickup 9:00 AM",
+        "label": "Pickup 10:00 AM",
         "date": "2026-12-11"
       },
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Scheduled for pickup Fri 12/11 at 9:00 AM at the Allendale shop. Unpaid: $610 cash on arrival at pickup. Homeworks #9529 (not sent).",
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Scheduled for pickup Fri 12/11 at 10:00 AM at the Allendale shop. Unpaid: $610 cash on arrival at pickup. Homeworks #9529 (not sent).",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -468,6 +468,10 @@
       {
         "date": "2026-12-05",
         "text": "Zach B. pickup set for Fri 12/11 at 9:00 AM. 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
+      },
+      {
+        "date": "2026-12-05",
+        "text": "Zach B. pickup moved to Fri 12/11 at 10:00 AM. 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
       }
     ]
   }
