@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T08:50:02-05:00",
+  "updatedAt": "2026-12-05T08:52:18-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -259,10 +259,12 @@
         "label": "Pickup",
         "date": "2026-12-08"
       },
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup, asked for Tue 12/8 or Wed late morning; Nick is out on leaf work 12/8, so the time is TBD.",
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup, asked for Tue 12/8 or Wed late morning; Nick is out on leaf work 12/8, so the time is TBD. Homeworks #9529 (drafted, not sent).",
       "refs": {
         "quickbooks": [],
-        "homeworks": []
+        "homeworks": [
+          "#9529"
+        ]
       },
       "shopHold": {
         "arrived": 2,
