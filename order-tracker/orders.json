@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T08:39:04-05:00",
+  "updatedAt": "2026-12-05T08:50:02-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -243,10 +243,37 @@
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/31b928e0f26f914c695d0ba9/",
       "totalNote": "Paid at pickup 12/5"
+    },
+    {
+      "id": "MS-MXAGRK30",
+      "customer": "Zach B.",
+      "product": "Purple Power",
+      "sacks": 2,
+      "total": 610,
+      "stage": "pending",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-05"
+      },
+      "next": {
+        "label": "Pickup",
+        "date": "2026-12-08"
+      },
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup, asked for Tue 12/8 or Wed late morning; Nick is out on leaf work 12/8, so the time is TBD.",
+      "refs": {
+        "quickbooks": [],
+        "homeworks": []
+      },
+      "shopHold": {
+        "arrived": 2,
+        "pickedUp": 0,
+        "remaining": 2
+      },
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/"
     }
   ],
   "shopYard": {
-    "available": 10,
+    "available": 8,
     "onHand": 25,
     "allocated": [
       {
@@ -350,6 +377,14 @@
             "qty": 4
           }
         ]
+      },
+      {
+        "customer": "Zach B.",
+        "id": "MS-MXAGRK30",
+        "arrived": 2,
+        "pickedUp": 0,
+        "remaining": 2,
+        "pickups": []
       }
     ],
     "log": [
@@ -420,6 +455,10 @@
       {
         "date": "2026-12-05",
         "text": "Nathan L. paid and picked up his 4 held sacks. 25 on the lot: 15 Nick O., 10 available."
+      },
+      {
+        "date": "2026-12-05",
+        "text": "2 available sacks held for Zach B. (website order, pickup Tue 12/8 or Wed). 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
       }
     ]
   }
