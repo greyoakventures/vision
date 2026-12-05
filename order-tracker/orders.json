@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T09:18:54-05:00",
+  "updatedAt": "2026-12-05T09:19:58-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -250,16 +250,17 @@
       "product": "Purple Power",
       "sacks": 2,
       "total": 610,
-      "stage": "pending",
+      "stage": "scheduled",
       "fulfillment": "pickup",
       "dates": {
-        "pending": "2026-12-05"
+        "pending": "2026-12-05",
+        "scheduled": "2026-12-05"
       },
       "next": {
         "label": "Pickup 9:00 AM",
         "date": "2026-12-11"
       },
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup Fri 12/11 at 9:00 AM at the Allendale shop (Nick set it 12/5); pays at pickup. Homeworks #9529 (not sent).",
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Scheduled for pickup Fri 12/11 at 9:00 AM at the Allendale shop. Unpaid: $610 cash on arrival at pickup. Homeworks #9529 (not sent).",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -271,7 +272,8 @@
         "pickedUp": 0,
         "remaining": 2
       },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/"
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/",
+      "totalNote": "Unpaid, $610 cash at pickup"
     }
   ],
   "shopYard": {
