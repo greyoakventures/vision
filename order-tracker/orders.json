@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T11:51:49-05:00",
+  "updatedAt": "2026-12-05T08:39:04-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -221,16 +221,15 @@
       "product": "Purple Power",
       "sacks": 4,
       "total": 1220,
-      "stage": "pending",
+      "stage": "delivered",
       "fulfillment": "pickup",
       "dates": {
-        "pending": "2026-11-27"
+        "pending": "2026-11-27",
+        "paid": "2026-12-05",
+        "delivered": "2026-12-05"
       },
-      "next": {
-        "label": "Pickup",
-        "date": "2026-12-05"
-      },
-      "note": "4 sacks at $305 (limited shop pickup price on the current load). Website order 11/27. 4 sacks held for pickup Sat 12/5. Homeworks #9524.",
+      "next": null,
+      "note": "4 sacks at $305 (limited shop pickup price on the current load). Website order 11/27. Paid in full and picked up at the shop 12/5. Homeworks #9524.",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -239,15 +238,16 @@
       },
       "shopHold": {
         "arrived": 4,
-        "pickedUp": 0,
-        "remaining": 4
+        "pickedUp": 4,
+        "remaining": 0
       },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/31b928e0f26f914c695d0ba9/"
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/31b928e0f26f914c695d0ba9/",
+      "totalNote": "Paid at pickup 12/5"
     }
   ],
   "shopYard": {
     "available": 10,
-    "onHand": 29,
+    "onHand": 25,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -342,9 +342,14 @@
         "customer": "Nathan L.",
         "id": "MS-MWZUOREI",
         "arrived": 4,
-        "pickedUp": 0,
-        "remaining": 4,
-        "pickups": []
+        "pickedUp": 4,
+        "remaining": 0,
+        "pickups": [
+          {
+            "date": "2026-12-05",
+            "qty": 4
+          }
+        ]
       }
     ],
     "log": [
@@ -411,6 +416,10 @@
       {
         "date": "2026-11-27",
         "text": "4 available sacks held for Nathan L. (website order, pickup Sat 12/5). 29 on the lot: 15 Nick O., 4 Nathan L., 10 available."
+      },
+      {
+        "date": "2026-12-05",
+        "text": "Nathan L. paid and picked up his 4 held sacks. 25 on the lot: 15 Nick O., 10 available."
       }
     ]
   }
