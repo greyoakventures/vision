@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T09:19:58-05:00",
+  "updatedAt": "2026-12-05T09:21:16-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -273,7 +273,8 @@
         "remaining": 2
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/",
-      "totalNote": "Unpaid, $610 cash at pickup"
+      "totalNote": "Unpaid, $610 cash at pickup",
+      "customerStage": "pending"
     }
   ],
   "shopYard": {
