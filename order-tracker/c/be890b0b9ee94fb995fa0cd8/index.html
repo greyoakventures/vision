@@ -293,6 +293,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 14px 30px
 .sackcount{font-weight:900;font-size:clamp(20px,3vw,26px);text-align:right}
 .sackcount small{display:block;font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .yay{color:var(--good)}
+.ci{margin:14px 0 4px;display:grid;gap:8px}
+.cirow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:baseline}
+.ci dt{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ci dd{margin:0;font-weight:800}
 .help{text-align:center;color:var(--ink2);font-weight:700;font-size:14px;margin:6px 0 0}
 .order .foot{justify-content:center}
 </style>
@@ -372,6 +376,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 14px 30px
     </div>
     <p class="status " data-live="status"><span class="dot"></span>Your sacks are at our shop.</p>
     <p class="note" data-live="sub">44 super sacks are at our Allendale shop. You have picked up 29 super sacks, and 15 super sacks are waiting there for you.</p>
+    
     <div class="track">
       <div class="rail"><div class="fill" data-w="25"></div></div>
       <ol class="stops"><li class="stop done"><span class="bub"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="lbl">Pending order</span><span class="when"></span></li><li class="stop cur"><span class="bub"><svg aria-hidden="true"><use href="#i-send"/></svg></span><span class="lbl">Invoice sent</span><span class="when"></span></li><li class="stop "><span class="bub"><svg aria-hidden="true"><use href="#i-paid"/></svg></span><span class="lbl">Invoice paid</span><span class="when"></span></li><li class="stop "><span class="bub"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span class="lbl">Pickup scheduled</span><span class="when"></span></li><li class="stop "><span class="bub"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><span class="lbl">Picked up</span><span class="when"></span></li></ol>
@@ -381,7 +386,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 14px 30px
         <div class="shadow"></div>
       </div>
     </div>
-    <div class="foot"><span class="help">Questions? Reply to your text or email from MichiganSalt.</span></div>
+    <div class="foot"><span class="help" data-live="help">Questions? Reply to your text or email from MichiganSalt.</span></div>
   </article>
 </main>
 <footer>MichiganSalt</footer>
