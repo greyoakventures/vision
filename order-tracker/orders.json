@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T08:52:18-05:00",
+  "updatedAt": "2026-12-05T09:18:54-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -256,10 +256,10 @@
         "pending": "2026-12-05"
       },
       "next": {
-        "label": "Pickup",
-        "date": "2026-12-08"
+        "label": "Pickup 9:00 AM",
+        "date": "2026-12-11"
       },
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup, asked for Tue 12/8 or Wed late morning; Nick is out on leaf work 12/8, so the time is TBD. Homeworks #9529 (drafted, not sent).",
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. 2 sacks held for pickup Fri 12/11 at 9:00 AM at the Allendale shop (Nick set it 12/5); pays at pickup. Homeworks #9529 (not sent).",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -461,6 +461,10 @@
       {
         "date": "2026-12-05",
         "text": "2 available sacks held for Zach B. (website order, pickup Tue 12/8 or Wed). 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
+      },
+      {
+        "date": "2026-12-05",
+        "text": "Zach B. pickup set for Fri 12/11 at 9:00 AM. 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
       }
     ]
   }
