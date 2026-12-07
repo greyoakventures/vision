@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T06:48:59-05:00",
+  "updatedAt": "2026-12-07T11:52:17-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -15,7 +15,7 @@
         "invoice_sent": "2026-10-29"
       },
       "next": null,
-      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 15 remain at the shop allocated to him (Nick's physical count 11/23). Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
+      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 5 more on 12/5, so 10 remain at the shop allocated to him. Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
       "refs": {
         "quickbooks": [
           "#127",
@@ -282,16 +282,18 @@
       "product": "Purple Power",
       "sacks": 4,
       "total": 1220,
-      "stage": "pending",
+      "stage": "scheduled",
       "fulfillment": "pickup",
       "dates": {
-        "pending": "2026-12-06"
+        "pending": "2026-12-06",
+        "paid": "2026-12-07",
+        "scheduled": "2026-12-07"
       },
       "next": {
         "label": "Pickup, morning",
         "date": "2026-12-07"
       },
-      "note": "4 sacks at $305 (shop pickup price on the current load). Website order 12/6 for 3, Homeworks now shows 4. Unpaid, no payment on file yet. Pickup Mon 12/7 morning, exact time not set. Homeworks #9530 (not sent, no reminders).",
+      "note": "4 sacks at $305 (shop pickup price on the current load). Website order 12/6 for 3, now 4. Paid in full 12/7 in cash (Homeworks #9530). Pickup Mon 12/7 morning, pickup not yet confirmed.",
       "refs": {
         "quickbooks": [],
         "homeworks": [
