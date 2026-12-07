@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T09:23:43-05:00",
+  "updatedAt": "2026-12-06T21:19:32-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -275,10 +275,38 @@
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/",
       "totalNote": "Unpaid, $610 cash at pickup",
       "customerStage": "pending"
+    },
+    {
+      "id": "MS-MXCN3MUJ",
+      "customer": "Tylor",
+      "product": "Purple Power",
+      "sacks": 3,
+      "total": 915,
+      "stage": "pending",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-06"
+      },
+      "next": {
+        "label": "Pickup, time TBD",
+        "date": "2026-12-07"
+      },
+      "note": "3 sacks at $305 (shop pickup price on the current load). Website order 12/6 9:17 PM. Unpaid, no payment on file yet. Pickup likely Mon 12/7 morning, time not set. Homeworks invoice pending (KITT).",
+      "refs": {
+        "quickbooks": [],
+        "homeworks": []
+      },
+      "shopHold": {
+        "arrived": 3,
+        "pickedUp": 0,
+        "remaining": 3
+      },
+      "totalNote": "Unpaid, $915 due at pickup",
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d3864a0579bf2f1aebcaa111/"
     }
   ],
   "shopYard": {
-    "available": 8,
+    "available": 5,
     "onHand": 25,
     "allocated": [
       {
@@ -390,6 +418,14 @@
         "pickedUp": 0,
         "remaining": 2,
         "pickups": []
+      },
+      {
+        "customer": "Tylor",
+        "id": "MS-MXCN3MUJ",
+        "arrived": 3,
+        "pickedUp": 0,
+        "remaining": 3,
+        "pickups": []
       }
     ],
     "log": [
@@ -472,6 +508,10 @@
       {
         "date": "2026-12-05",
         "text": "Zach B. pickup moved to Fri 12/11 at 10:00 AM. 25 on the lot: 15 Nick O., 2 Zach B., 8 available."
+      },
+      {
+        "date": "2026-12-06",
+        "text": "3 available sacks held for Tylor (website order, pickup likely Mon 12/7 morning). 25 on the lot: 15 Nick O., 2 Zach B., 3 Tylor, 5 available."
       }
     ]
   }
