@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T21:19:32-05:00",
+  "updatedAt": "2026-12-06T21:37:59-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -35,8 +35,8 @@
       },
       "shopHold": {
         "arrived": 44,
-        "pickedUp": 29,
-        "remaining": 15
+        "pickedUp": 34,
+        "remaining": 10
       }
     },
     {
@@ -307,14 +307,14 @@
   ],
   "shopYard": {
     "available": 5,
-    "onHand": 25,
+    "onHand": 20,
     "allocated": [
       {
         "customer": "Nick O.",
         "id": "MS-MVTFRDEG",
         "arrived": 44,
-        "pickedUp": 29,
-        "remaining": 15,
+        "pickedUp": 34,
+        "remaining": 10,
         "pickups": [
           {
             "date": "2026-11-10",
@@ -343,6 +343,10 @@
           {
             "date": "2026-11-23",
             "qty": 2
+          },
+          {
+            "date": "2026-12-05",
+            "qty": 5
           }
         ]
       },
@@ -512,6 +516,10 @@
       {
         "date": "2026-12-06",
         "text": "3 available sacks held for Tylor (website order, pickup likely Mon 12/7 morning). 25 on the lot: 15 Nick O., 2 Zach B., 3 Tylor, 5 available."
+      },
+      {
+        "date": "2026-12-05",
+        "text": "Nick O. picked up 5 sacks (34 of 44 picked up, 10 left). 20 on the lot: 10 Nick O., 2 Zach B., 3 Tylor, 5 available."
       }
     ]
   }
