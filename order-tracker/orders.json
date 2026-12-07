@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T11:52:17-05:00",
+  "updatedAt": "2026-12-07T11:54:41-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -305,7 +305,7 @@
         "pickedUp": 0,
         "remaining": 4
       },
-      "totalNote": "Unpaid, $1,220 due at pickup",
+      "totalNote": "Paid 12/7",
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d3864a0579bf2f1aebcaa111/"
     }
   ],
