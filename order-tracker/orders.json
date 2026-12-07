@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T14:29:31-05:00",
+  "updatedAt": "2026-12-07T14:32:31-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -283,18 +283,16 @@
       "product": "Purple Power",
       "sacks": 4,
       "total": 1220,
-      "stage": "scheduled",
+      "stage": "delivered",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-06",
         "paid": "2026-12-07",
-        "scheduled": "2026-12-07"
+        "scheduled": "2026-12-07",
+        "delivered": "2026-12-07"
       },
-      "next": {
-        "label": "Pickup, morning",
-        "date": "2026-12-07"
-      },
-      "note": "4 sacks at $305 (shop pickup price on the current load). Website order 12/6 for 3, now 4. Paid in full 12/7 in cash (Homeworks #9530). Pickup Mon 12/7 morning, pickup not yet confirmed.",
+      "next": null,
+      "note": "Paid in full 12/7 in cash (Homeworks #9530). All 4 sacks picked up 12/7. Complete.",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -303,8 +301,8 @@
       },
       "shopHold": {
         "arrived": 4,
-        "pickedUp": 0,
-        "remaining": 4
+        "pickedUp": 4,
+        "remaining": 0
       },
       "totalNote": "Paid 12/7",
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d3864a0579bf2f1aebcaa111/"
@@ -312,7 +310,7 @@
   ],
   "shopYard": {
     "available": 4,
-    "onHand": 15,
+    "onHand": 11,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -436,9 +434,14 @@
         "customer": "Tylor",
         "id": "MS-MXCN3MUJ",
         "arrived": 4,
-        "pickedUp": 0,
-        "remaining": 4,
-        "pickups": []
+        "pickedUp": 4,
+        "remaining": 0,
+        "pickups": [
+          {
+            "date": "2026-12-07",
+            "qty": 4
+          }
+        ]
       }
     ],
     "log": [
@@ -537,6 +540,10 @@
       {
         "date": "2026-12-07",
         "text": "Nick O. picked up 5 more sacks (39 of 44 picked up, 5 left). 15 on the lot: 5 Nick O., 2 Zach B., 4 Tylor, 4 available."
+      },
+      {
+        "date": "2026-12-07",
+        "text": "Tylor picked up all 4 sacks (paid). 11 on the lot: 5 Nick O., 2 Zach B., 4 available."
       }
     ]
   }
