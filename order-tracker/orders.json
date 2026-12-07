@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T11:54:41-05:00",
+  "updatedAt": "2026-12-07T14:10:26-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -15,7 +15,7 @@
         "invoice_sent": "2026-10-29"
       },
       "next": null,
-      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 5 more on 12/5, so 10 remain at the shop allocated to him. Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
+      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 5 more on 12/5 and 5 more on 12/7, so 5 remain at the shop allocated to him. Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
       "refs": {
         "quickbooks": [
           "#127",
@@ -35,8 +35,8 @@
       },
       "shopHold": {
         "arrived": 44,
-        "pickedUp": 34,
-        "remaining": 10
+        "pickedUp": 39,
+        "remaining": 5
       }
     },
     {
@@ -311,14 +311,14 @@
   ],
   "shopYard": {
     "available": 4,
-    "onHand": 20,
+    "onHand": 15,
     "allocated": [
       {
         "customer": "Nick O.",
         "id": "MS-MVTFRDEG",
         "arrived": 44,
-        "pickedUp": 34,
-        "remaining": 10,
+        "pickedUp": 39,
+        "remaining": 5,
         "pickups": [
           {
             "date": "2026-11-10",
@@ -350,6 +350,10 @@
           },
           {
             "date": "2026-12-05",
+            "qty": 5
+          },
+          {
+            "date": "2026-12-07",
             "qty": 5
           }
         ]
@@ -528,6 +532,10 @@
       {
         "date": "2026-12-07",
         "text": "Tylor's order went from 3 to 4 sacks. 20 on the lot: 10 Nick O., 2 Zach B., 4 Tylor, 4 available."
+      },
+      {
+        "date": "2026-12-07",
+        "text": "Nick O. picked up 5 more sacks (39 of 44 picked up, 5 left). 15 on the lot: 5 Nick O., 2 Zach B., 4 Tylor, 4 available."
       }
     ]
   }
