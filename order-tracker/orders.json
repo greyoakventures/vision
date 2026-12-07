@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T06:48:44-05:00",
+  "updatedAt": "2026-12-07T06:48:59-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -291,7 +291,7 @@
         "label": "Pickup, morning",
         "date": "2026-12-07"
       },
-      "note": "4 sacks at $305 (shop pickup price on the current load; Nick changed it from 3 to 4 on 12/7). Website order 12/6 9:17 PM. Unpaid, no payment on file yet. Pickup Mon 12/7 morning, exact time not set. Homeworks #9530 (new customer, not sent, no reminders).",
+      "note": "4 sacks at $305 (shop pickup price on the current load). Website order 12/6 for 3, Homeworks now shows 4. Unpaid, no payment on file yet. Pickup Mon 12/7 morning, exact time not set. Homeworks #9530 (not sent, no reminders).",
       "refs": {
         "quickbooks": [],
         "homeworks": [
