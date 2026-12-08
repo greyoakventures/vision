@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T14:32:31-05:00",
+  "updatedAt": "2026-12-08T13:04:16-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -57,7 +57,7 @@
         "approx": "Early Jan 2027 (tentative)",
         "sortDate": "2027-01-01"
       },
-      "note": "Two truckloads, paid by ACH. Truck 1 delivered 11/4. Truck 2 moved from Dec 15 to early Jan 2027 (tentative) at the customer's request 12/7, since no snow yet.",
+      "note": "Two truckloads, paid by ACH. Truck 1 delivered 11/4. Truck 2 moved from Dec 15 to early Jan 2027 (tentative) at the customer's request; Nick settled it with him directly 12/8, no follow-up needed. Waiting on a firm date.",
       "refs": {
         "quickbooks": [
           "#124"
