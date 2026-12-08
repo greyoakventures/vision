@@ -15,7 +15,7 @@
     "grey-oak": [
       "Business data on the signup-only account: the Prospect Tracker, Blueprint sheets, and brand files sit on the greyoakventures@gmail.com Drive. Move them to nick@greyoakventures.com as proposed.",
       "The live greyoakventures.com is served from a branch of the Michigan Salt repo, by a Render service named 'sandbox'. A push to the wrong branch could change the wrong site. Consider giving it its own repo and service.",
-      "Private pages rely only on noindex. robots.txt allows everything, so anyone with the link can open them.",
+      "The Walkthrough page is now public at /walkthrough/, linked from the home page, and listed in the sitemap, so search engines can index it. The Blueprint page is still noindex. The preview host is noindex and its robots.txt disallows crawlers.",
       "Two CRM sheets: the Prospect Tracker and an older Side Hustle CRM. Retire the old one if unused.",
       "DMARC is p=none (monitor only), so others could spoof the domain. Tighten once mail is stable.",
       "The auto-reply routine has no confirmed owner bot."
@@ -28,8 +28,8 @@
       "The truck tracker's first version put customer contacts in the public repo's git history on Nov 2 before it was encrypted. Consider rewriting that history or confirming it's acceptable."
     ]
   },
-  "lastUpdated": "2026-12-04T06:30-05:00",
-  "lastUpdatedLabel": "Dec 4, 2026, 6:30 AM ET",
+  "lastUpdated": "2026-12-08T06:36-05:00",
+  "lastUpdatedLabel": "Dec 8, 2026, 6:36 AM ET",
   "projects": [
     {
       "id": "michigan-salt",
@@ -46,8 +46,8 @@
       "domain": "greyoakventures.com",
       "filled": true,
       "summary": "AI Walkthrough offer: site, request form, auto-reply, booking.",
-      "updated": "2026-11-03T06:31-05:00",
-      "updatedLabel": "Nov 3, 2026, 6:31 AM ET"
+      "updated": "2026-12-08T06:36-05:00",
+      "updatedLabel": "Dec 8, 2026, 6:36 AM ET"
     },
     {
       "id": "augusta",
@@ -412,13 +412,47 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Oct 14.",
-      "lastVerified": "2026-11-03",
+      "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Dec 5, 2026 (7:49 AM ET): home menu and teaser for the Walkthrough, and the Walkthrough on the clean /walkthrough/ path.",
+      "lastVerified": "2026-12-08",
       "connects": [
         "go-site-pages",
         "go-walkthrough-page",
         "go-blueprint-page"
       ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-greyoak-preview",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "hosting",
+      "name": "Render static site: greyoak-site-preview",
+      "short": "Preview host",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "test",
+      "cost": {
+        "monthly": 0,
+        "basis": "Render static sites are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "michigansalt (greyoak-home-walkthrough-preview-host branch)",
+        "url": "https://greyoak-site-preview.onrender.com",
+        "dashboard": "https://dashboard.render.com/static/srv-dca086t9el5s73fq3rf0"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Added Dec 5, 2026. Free Render static site for previewing the Grey Oak home and Walkthrough. It deploys from the greyoak-home-walkthrough-preview-host branch, not from the live greyoak-site-sandbox branch. Preview only: noindex, robots.txt disallows all crawlers, a banner says \"Preview only. Not live. Forms do not send.\", and a script blocks FormSubmit. It is not greyoakventures.com; www still points at greyoak-site-sandbox.",
+      "lastVerified": "2026-12-08",
+      "connects": [],
       "overlapGroup": null
     },
     {
@@ -1291,11 +1325,12 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "One-page site: stacked logo, email signup form, footer. No framework, no build step. Edna design, J3 copy.",
-      "lastVerified": "2026-11-02",
+      "notes": "Home page: stacked logo, an AI Walkthrough link in the top menu, a short teaser that points to the Walkthrough, an email signup form, and footer. No framework, no build step. Edna design, J3 copy. The menu link and teaser went live Dec 5, 2026.",
+      "lastVerified": "2026-12-08",
       "connects": [
         "formsubmit",
-        "go-goatcounter"
+        "go-goatcounter",
+        "go-walkthrough-page"
       ],
       "overlapGroup": null
     },
@@ -1305,7 +1340,7 @@
         "grey-oak"
       ],
       "layer": "frontend",
-      "name": "Private Walkthrough page",
+      "name": "Walkthrough page",
       "short": "Walkthrough page",
       "logo": "",
       "color": "#6B7280",
@@ -1324,15 +1359,15 @@
         "person": "Nick"
       },
       "lives": {
-        "repo": "michigansalt (greyoak-site-sandbox branch)"
+        "repo": "michigansalt (greyoak-site-sandbox branch)",
+        "url": "https://greyoakventures.com/walkthrough/"
       },
       "links": [],
       "confirmed": true,
-      "notes": "Unlisted, noindex page for The One-Day Walkthrough offer, with a request form. A short /walkthrough URL redirects to it (added Oct 14). Not linked from the home page.",
-      "lastVerified": "2026-11-02",
+      "notes": "Public Walkthrough page at https://greyoakventures.com/walkthrough/. Launched Dec 3, 2026 as a paid AI Walkthrough offer, with a request form (name, company, role, phone, email). Dec 5, 2026: clean /walkthrough/ path, linked from the home page menu, listed in the sitemap, and indexable (no noindex tag). The old private slug and /walkthrough.html redirect here and stay noindex. The page shows the contact email hello@greyoakventures.com. Whether that is its own mailbox or an alias is unconfirmed. GoatCounter is not on this page.",
+      "lastVerified": "2026-12-08",
       "connects": [
-        "formsubmit",
-        "go-goatcounter"
+        "formsubmit"
       ],
       "overlapGroup": null
     },
@@ -1397,8 +1432,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Receives all three forms (home signup, Walkthrough request, Blueprint invite) and emails each one to Nick as a table. The target address is hidden in the form code. Spam trap field, no captcha.",
-      "lastVerified": "2026-11-02",
+      "notes": "Receives the home signup, the Walkthrough request, and the Blueprint invite, and emails each one to Nick as a table. The target address is hidden in the form code. Spam trap field, no captcha. On the separate preview host only, a script blocks FormSubmit so preview forms do not send.",
+      "lastVerified": "2026-12-08",
       "connects": [
         "go-gmail"
       ],
@@ -1523,8 +1558,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "'Grey Oak Ventures: Walkthrough Call' booking page. Bookings land on the Grey Oak calendar (first one booked Oct 16). Leslie owns Nick's calendars.",
-      "lastVerified": "2026-11-02",
+      "notes": "Booking page renamed \"Meet with Nick Davidson\" (logged Dec 4, 2026) and set to meet in person. December bookings on the Grey Oak calendar use that title and the location \"At your business (in person)\". Leslie owns Nick's calendars.",
+      "lastVerified": "2026-12-08",
       "connects": [],
       "overlapGroup": null
     },
@@ -1697,8 +1732,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Page counts on the home, Walkthrough, and Blueprint pages (added Oct 11).",
-      "lastVerified": "2026-11-02",
+      "notes": "Page counts on the home page and the Blueprint page (added Oct 11). Checked Dec 8, 2026: the live Walkthrough page does not load GoatCounter.",
+      "lastVerified": "2026-12-08",
       "connects": [],
       "overlapGroup": null
     },
@@ -1729,8 +1764,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to that branch auto-deploys greyoakventures.com. Last change Oct 14.",
-      "lastVerified": "2026-11-02",
+      "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to the greyoak-site-sandbox branch auto-deploys greyoakventures.com. Last change on that branch Dec 5, 2026. A separate branch, greyoak-home-walkthrough-preview-host, feeds the preview host only and says not to merge it into the live branch.",
+      "lastVerified": "2026-12-08",
       "connects": [
         "render-greyoak-site"
       ],
@@ -1920,7 +1955,8 @@
         "go-gh-site",
         "go-gh-brief",
         "render-daily-brief",
-        "render-greyoak-site"
+        "render-greyoak-site",
+        "render-greyoak-preview"
       ],
       "confirmed": true,
       "notes": "Wrote and ships the site and ops board (commits in the repo history)."
@@ -2047,7 +2083,7 @@
           "go-walkthrough-page",
           "go-goatcounter"
         ],
-        "detail": "A prospect opens the private Walkthrough link. Porkbun DNS points to Render, Render's CDN serves the page, and GoatCounter counts the visit."
+        "detail": "A prospect opens greyoakventures.com or the Walkthrough page at /walkthrough/, which is linked from the home page menu. Porkbun DNS points to Render, and Render's CDN serves the page. GoatCounter counts the home page; it is not on the Walkthrough page."
       },
       {
         "step": 2,
@@ -2086,7 +2122,7 @@
         "components": [
           "go-calendar"
         ],
-        "detail": "The prospect picks a time on the Walkthrough Call booking page, and it lands on the Grey Oak calendar."
+        "detail": "The prospect picks a time on the \"Meet with Nick Davidson\" booking page (in person), and it lands on the Grey Oak calendar."
       },
       {
         "step": 6,
@@ -2176,6 +2212,21 @@
     ]
   },
   "changes": [
+    {
+      "date": "2026-12-05",
+      "project": "grey-oak",
+      "text": "New: free preview host (Render static site greyoak-site-preview) for the Grey Oak home and Walkthrough. It is noindex, blocks its forms, and is not the live domain. No cost change."
+    },
+    {
+      "date": "2026-12-05",
+      "project": "grey-oak",
+      "text": "Live site: the Walkthrough is now at the public /walkthrough/ path, linked from the home page menu, and listed in the sitemap (indexable). The old private link redirects there. Same free static site, no new tool or cost."
+    },
+    {
+      "date": "2026-12-03",
+      "project": "grey-oak",
+      "text": "Live site: paid AI Walkthrough page launched, and the page shows the contact email hello@greyoakventures.com. No new paid tool found; the request form still goes through free FormSubmit."
+    },
     {
       "date": "2026-11-24",
       "project": "michigan-salt",
