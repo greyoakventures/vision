@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T13:04:16-05:00",
+  "updatedAt": "2026-12-10T12:53:05-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -8,14 +8,15 @@
       "product": "Purple Power",
       "sacks": 66,
       "total": 20592,
-      "stage": "invoice_sent",
+      "stage": "delivered",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-10-29",
-        "invoice_sent": "2026-10-29"
+        "invoice_sent": "2026-10-29",
+        "delivered": "2026-12-10"
       },
       "next": null,
-      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 5 more on 12/5 and 5 more on 12/7, so 5 remain at the shop allocated to him. Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
+      "note": "Two truckloads purchased so far (invoices #127 and #129 paid). Both paid trucks are at the Allendale shop (offloaded 11/10 and 11/12). Pickups: 4 on 11/10, 4 on 11/15, 4 on 11/17, 5 on 11/21 morning, 5 on 11/21 evening, 5 on 11/22, plus 2 found missing in Nick's 11/23 lot count. 5 more on 12/5, 5 more on 12/7, and his last 5 on 12/10 (confirmed by Owens to Nick). All 44 paid sacks picked up; order closed 12/10. Invoice #130 (third truck) is still open and unpaid, so that truck was never ordered for him (Nick 11/30). Only 2 trucks, 44 sacks, arrived for him.",
       "refs": {
         "quickbooks": [
           "#127",
@@ -35,8 +36,8 @@
       },
       "shopHold": {
         "arrived": 44,
-        "pickedUp": 39,
-        "remaining": 5
+        "pickedUp": 44,
+        "remaining": 0
       }
     },
     {
@@ -309,15 +310,15 @@
     }
   ],
   "shopYard": {
-    "available": 4,
-    "onHand": 11,
+    "available": 2,
+    "onHand": 4,
     "allocated": [
       {
         "customer": "Nick O.",
         "id": "MS-MVTFRDEG",
         "arrived": 44,
-        "pickedUp": 39,
-        "remaining": 5,
+        "pickedUp": 44,
+        "remaining": 0,
         "pickups": [
           {
             "date": "2026-11-10",
@@ -353,6 +354,10 @@
           },
           {
             "date": "2026-12-07",
+            "qty": 5
+          },
+          {
+            "date": "2026-12-10",
             "qty": 5
           }
         ]
@@ -544,6 +549,10 @@
       {
         "date": "2026-12-07",
         "text": "Tylor picked up all 4 sacks (paid). 11 on the lot: 5 Nick O., 2 Zach B., 4 available."
+      },
+      {
+        "date": "2026-12-10",
+        "text": "Nick O. picked up his last 5 sacks (44 of 44, order closed). Nick confirmed 4 sacks on the lot as of 12/10. Expected 6 (2 held for Zach B., 4 available), so 2 sacks are unaccounted for; Zach may have picked up early. Zach's record unchanged, so open to sell shows 2 until that's settled."
       }
     ]
   }
