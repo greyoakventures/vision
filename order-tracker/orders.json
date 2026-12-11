@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T10:01:35-05:00",
+  "updatedAt": "2026-12-11T10:15:05-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -312,34 +312,33 @@
       "product": "Purple Power",
       "sacks": 2,
       "total": 610,
-      "stage": "scheduled",
+      "stage": "delivered",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-11",
-        "scheduled": "2026-12-11"
+        "scheduled": "2026-12-11",
+        "paid": "2026-12-11",
+        "delivered": "2026-12-11"
       },
-      "next": {
-        "label": "Pickup 10:00 AM",
-        "date": "2026-12-11"
-      },
-      "note": "Website order. 2 sacks, $610 cash at pickup (Homeworks #9532). Pickup Fri 12/11 at 10:00 AM at the Allendale shop. Holds the last 2 sacks on the lot.",
+      "next": null,
+      "note": "Website order. 2 sacks, paid in full 12/11 in cash (Homeworks #9532). Picked up at the Allendale shop 12/11 about 10 AM. Complete.",
       "refs": {
         "homeworks": [
           "#9532"
         ]
       },
-      "totalNote": "Unpaid, $610 cash at pickup",
+      "totalNote": "Paid 12/11",
       "shopHold": {
         "arrived": 2,
-        "pickedUp": 0,
-        "remaining": 2
+        "pickedUp": 2,
+        "remaining": 0
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/1983d2c2985f26abea4e9be7/"
     }
   ],
   "shopYard": {
     "available": 0,
-    "onHand": 2,
+    "onHand": 0,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -485,9 +484,14 @@
         "customer": "Bill",
         "id": "MS-MXJ02MC0",
         "arrived": 2,
-        "pickedUp": 0,
-        "remaining": 2,
-        "pickups": []
+        "pickedUp": 2,
+        "remaining": 0,
+        "pickups": [
+          {
+            "date": "2026-12-11",
+            "qty": 2
+          }
+        ]
       }
     ],
     "log": [
@@ -598,6 +602,10 @@
       {
         "date": "2026-12-11",
         "text": "Zach B. picked up his 2 sacks about 8:55 AM (payment not yet confirmed). Last 2 held for Bill (Homeworks #9532, pickup 10 AM today). 2 on the lot: 2 Bill, 0 available. Next load coming."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Bill paid (Homeworks #9532) and picked up his 2 sacks. Lot is empty: 0 on hand, 0 available. Next load coming."
       }
     ]
   }
