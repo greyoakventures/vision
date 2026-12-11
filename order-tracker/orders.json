@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T09:59:10-05:00",
+  "updatedAt": "2026-12-11T10:01:16-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -306,7 +306,7 @@
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d3864a0579bf2f1aebcaa111/"
     },
     {
-      "id": "HW-9532",
+      "id": "MS-MXJ02MC0",
       "customer": "Bill",
       "product": "Purple Power",
       "sacks": 2,
@@ -321,7 +321,7 @@
         "label": "Pickup 10:00 AM",
         "date": "2026-12-11"
       },
-      "note": "2 sacks, $610 cash at pickup (Homeworks #9532). Pickup Fri 12/11 at 10:00 AM at the Allendale shop. Holds the last 2 sacks on the lot.",
+      "note": "Website order. 2 sacks, $610 cash at pickup (Homeworks #9532). Pickup Fri 12/11 at 10:00 AM at the Allendale shop. Holds the last 2 sacks on the lot.",
       "refs": {
         "homeworks": [
           "#9532"
@@ -333,7 +333,7 @@
         "pickedUp": 0,
         "remaining": 2
       },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/9b7946b20f264d51519adf1b/"
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/1983d2c2985f26abea4e9be7/"
     }
   ],
   "shopYard": {
@@ -482,7 +482,7 @@
       },
       {
         "customer": "Bill",
-        "id": "HW-9532",
+        "id": "MS-MXJ02MC0",
         "arrived": 2,
         "pickedUp": 0,
         "remaining": 2,
