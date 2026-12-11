@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T12:53:05-05:00",
+  "updatedAt": "2026-12-11T09:59:10-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -252,17 +252,15 @@
       "product": "Purple Power",
       "sacks": 2,
       "total": 610,
-      "stage": "scheduled",
+      "stage": "delivered",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-05",
-        "scheduled": "2026-12-05"
+        "scheduled": "2026-12-05",
+        "delivered": "2026-12-11"
       },
-      "next": {
-        "label": "Pickup 10:00 AM",
-        "date": "2026-12-11"
-      },
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Scheduled for pickup Fri 12/11 at 10:00 AM at the Allendale shop. Unpaid: $610 cash on arrival at pickup. Homeworks #9529 (not sent).",
+      "next": null,
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Picked up at the Allendale shop Fri 12/11 about 8:55 AM. $610 cash on Homeworks #9529: payment not yet confirmed by Nick.",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -271,12 +269,11 @@
       },
       "shopHold": {
         "arrived": 2,
-        "pickedUp": 0,
-        "remaining": 2
+        "pickedUp": 2,
+        "remaining": 0
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/",
-      "totalNote": "Unpaid, $610 cash at pickup",
-      "customerStage": "pending"
+      "totalNote": "Payment not yet confirmed"
     },
     {
       "id": "MS-MXCN3MUJ",
@@ -307,11 +304,41 @@
       },
       "totalNote": "Paid 12/7",
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/d3864a0579bf2f1aebcaa111/"
+    },
+    {
+      "id": "HW-9532",
+      "customer": "Bill",
+      "product": "Purple Power",
+      "sacks": 2,
+      "total": 610,
+      "stage": "scheduled",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-11",
+        "scheduled": "2026-12-11"
+      },
+      "next": {
+        "label": "Pickup 10:00 AM",
+        "date": "2026-12-11"
+      },
+      "note": "2 sacks, $610 cash at pickup (Homeworks #9532). Pickup Fri 12/11 at 10:00 AM at the Allendale shop. Holds the last 2 sacks on the lot.",
+      "refs": {
+        "homeworks": [
+          "#9532"
+        ]
+      },
+      "totalNote": "Unpaid, $610 cash at pickup",
+      "shopHold": {
+        "arrived": 2,
+        "pickedUp": 0,
+        "remaining": 2
+      },
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/9b7946b20f264d51519adf1b/"
     }
   ],
   "shopYard": {
-    "available": 2,
-    "onHand": 4,
+    "available": 0,
+    "onHand": 2,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -431,9 +458,14 @@
         "customer": "Zach B.",
         "id": "MS-MXAGRK30",
         "arrived": 2,
-        "pickedUp": 0,
-        "remaining": 2,
-        "pickups": []
+        "pickedUp": 2,
+        "remaining": 0,
+        "pickups": [
+          {
+            "date": "2026-12-11",
+            "qty": 2
+          }
+        ]
       },
       {
         "customer": "Tylor",
@@ -447,6 +479,14 @@
             "qty": 4
           }
         ]
+      },
+      {
+        "customer": "Bill",
+        "id": "HW-9532",
+        "arrived": 2,
+        "pickedUp": 0,
+        "remaining": 2,
+        "pickups": []
       }
     ],
     "log": [
@@ -553,6 +593,10 @@
       {
         "date": "2026-12-10",
         "text": "Nick O. picked up his last 5 sacks (44 of 44, order closed). Nick confirmed 4 sacks on the lot as of 12/10. Expected 6 (2 held for Zach B., 4 available), so 2 sacks are unaccounted for; Zach may have picked up early. Zach's record unchanged, so open to sell shows 2 until that's settled."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Zach B. picked up his 2 sacks about 8:55 AM (payment not yet confirmed). Last 2 held for Bill (Homeworks #9532, pickup 10 AM today). 2 on the lot: 2 Bill, 0 available. Next load coming."
       }
     ]
   }
