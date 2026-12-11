@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T10:01:16-05:00",
+  "updatedAt": "2026-12-11T10:01:35-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -256,11 +256,12 @@
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-05",
+        "paid": "2026-12-11",
         "scheduled": "2026-12-05",
         "delivered": "2026-12-11"
       },
       "next": null,
-      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Picked up at the Allendale shop Fri 12/11 about 8:55 AM. $610 cash on Homeworks #9529: payment not yet confirmed by Nick.",
+      "note": "2 sacks at $305 (shop pickup price on the current load). Website order 12/5. Paid in full 12/11 in cash (Homeworks #9529). Picked up at the Allendale shop Fri 12/11 about 8:55 AM. Complete.",
       "refs": {
         "quickbooks": [],
         "homeworks": [
@@ -273,7 +274,7 @@
         "remaining": 0
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/c5156800b3adaf25b3bfebfb/",
-      "totalNote": "Payment not yet confirmed"
+      "totalNote": "Paid 12/11"
     },
     {
       "id": "MS-MXCN3MUJ",
