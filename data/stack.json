@@ -28,8 +28,8 @@
       "The truck tracker's first version put customer contacts in the public repo's git history on Nov 2 before it was encrypted. Consider rewriting that history or confirming it's acceptable."
     ]
   },
-  "lastUpdated": "2026-12-08T06:36-05:00",
-  "lastUpdatedLabel": "Dec 8, 2026, 6:36 AM ET",
+  "lastUpdated": "2026-12-14T06:28-05:00",
+  "lastUpdatedLabel": "Dec 14, 2026, 6:28 AM ET",
   "projects": [
     {
       "id": "michigan-salt",
@@ -37,8 +37,8 @@
       "domain": "michigansalt.com",
       "filled": true,
       "summary": "Truckload ice melt site: quote, request, invoice, ship.",
-      "updated": "2026-11-26T06:45-05:00",
-      "updatedLabel": "Nov 26, 2026, 6:45 AM ET"
+      "updated": "2026-12-14T06:28-05:00",
+      "updatedLabel": "Dec 14, 2026, 6:28 AM ET"
     },
     {
       "id": "grey-oak",
@@ -305,8 +305,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Live customer site. Node web service, Ohio region, starter plan, auto-deploys on every commit to main. Last deploy Oct 31 (1:04 PM ET, Purple Power working temperature corrected to -20°F). /health reports the lead webhook is configured. Last deploy Nov 4 (about 6:20 PM ET): Purple Power hero video on the home page, plus an iPhone playback fix.",
-      "lastVerified": "2026-11-05",
+      "notes": "Live customer site. Node web service, Ohio region, starter plan, auto-deploys on every commit to main. Last deploy Oct 31 (1:04 PM ET, Purple Power working temperature corrected to -20°F). /health reports the lead webhook is configured. Last deploy Nov 4 (about 6:20 PM ET): Purple Power hero video on the home page, plus an iPhone playback fix. Last deploy Dec 11 (11:46 PM ET): shop-pickup orders now store the customer's own address instead of the shop address.",
+      "lastVerified": "2026-12-14",
       "connects": [
         "node-server"
       ],
@@ -520,8 +520,8 @@
         }
       ],
       "confirmed": true,
-      "notes": "Private repo for the Michigan Salt site. Branches: main (live site; Oct 30 the old private VIP price link was switched off), qbo-checkout (Oct 30: checkout that creates a QuickBooks invoice with an instant pay link, a pay-method choice before the price (card, ACH, Affirm, check, cash), and the 2.99% card fee folded into delivery; sandbox only, not live), card-fee-delivery (Oct 30: the card fee change on its own; not live), sandbox/card-fee-plus-pay-now (Oct 30: card fee plus pickup Pay now combined for preview), qbo-invoice (older QuickBooks invoice work, not live), feature/pickup-pay-now (Oct 29: shop-pickup customers choose Pay now through a QuickBooks payment link set by env var PICKUP_PAY_URL, or pay cash at pickup; pickup capped at live stock; not merged or live, previewed on the sandbox), sandbox/bags-50lb (feeds the sandbox server) and sandbox/bags-50lb-archive (old 50 lb bags work), pickup-fix (local pickup work, already merged into main Oct 27), doghouse-phone and greyoak-site-sandbox (other projects).",
-      "lastVerified": "2026-11-03",
+      "notes": "Private repo for the Michigan Salt site. Branches: main (live site; Oct 30 the old private VIP price link was switched off), qbo-checkout (Oct 30: checkout that creates a QuickBooks invoice with an instant pay link, a pay-method choice before the price (card, ACH, Affirm, check, cash), and the 2.99% card fee folded into delivery; sandbox only, not live), card-fee-delivery (Oct 30: the card fee change on its own; not live), sandbox/card-fee-plus-pay-now (Oct 30: card fee plus pickup Pay now combined for preview), qbo-invoice (older QuickBooks invoice work, not live), feature/pickup-pay-now (Oct 29: shop-pickup customers choose Pay now through a QuickBooks payment link set by env var PICKUP_PAY_URL, or pay cash at pickup; pickup capped at live stock; not merged or live, previewed on the sandbox), sandbox/bags-50lb (feeds the sandbox server) and sandbox/bags-50lb-archive (old 50 lb bags work), pickup-fix (local pickup work, already merged into main Oct 27), doghouse-phone and greyoak-site-sandbox (other projects). Dec 11: main got the pickup customer-address fix (live). Dec 13: branch backorders-qty-fix lets customers order more sacks than are on the lot as a flagged backorder; not merged and not deployed.",
+      "lastVerified": "2026-12-14",
       "connects": [
         "render-michigansalt",
         "render-ms-sandbox"
@@ -629,7 +629,7 @@
       "links": [],
       "confirmed": true,
       "notes": "No framework, no build step. Pages: home, Purple Power, super sacks, for contractors, FAQ, thank-you, privacy, terms (privacy and terms added Oct 22). Self-hosted Satoshi fonts. Edna's ice-and-steel look; J3 copy.",
-      "lastVerified": "2026-11-02",
+      "lastVerified": "2026-12-14",
       "connects": [
         "node-server",
         "goatcounter"
@@ -664,7 +664,7 @@
       "links": [],
       "confirmed": true,
       "notes": "Plain Node http server, not Express. Serves pages plus APIs: /api/quote (price quote), /api/lead (quote/abandon events), /api/request (real order request), /health. Prices and origin are kept server-side in JSON, never sent to the browser. Since Oct 28 the public sack stock shown on the site comes from the ops board's public stock endpoint (server refresh with last-good fallback; browser check with a 2-second timeout), and test order stamps are kept off production. Oct 30: the old private VIP price link was turned off on the live site (mechanism kept, tables emptied). Env var names: LEAD_WEBHOOK_URL, LEAD_WEBHOOK_SECRET, PORT; on the qbo-checkout branch only (not live): QBO_CHECKOUT, QBO_EMAIL_FALLBACK, QBO_PUBLIC_BASE, QBO_TEST_NO_SEND, QBO_TEST_CUSTOMER_ID.",
-      "lastVerified": "2026-11-02",
+      "lastVerified": "2026-12-14",
       "connects": [
         "zippopotam",
         "osrm",
@@ -2212,6 +2212,11 @@
     ]
   },
   "changes": [
+    {
+      "date": "2026-12-11",
+      "project": "michigan-salt",
+      "text": "Live site: shop-pickup orders now store the customer's own address instead of the shop address (deployed Dec 11, 11:46 PM ET). Same site server, no new tool or cost."
+    },
     {
       "date": "2026-12-05",
       "project": "grey-oak",
