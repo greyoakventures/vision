@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T12:52:30-05:00",
+  "updatedAt": "2026-12-15T17:00:35-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -341,19 +341,20 @@
       "product": "Purple Power",
       "sacks": 22,
       "total": 6472,
-      "stage": "pending",
+      "stage": "invoice_sent",
       "fulfillment": "delivery",
       "dates": {
-        "pending": "2026-12-15"
+        "pending": "2026-12-15",
+        "invoice_sent": "2026-12-15"
       },
-      "next": {
-        "label": "Invoice",
-        "approx": "Coming soon",
-        "sortDate": "2026-12-16"
+      "next": null,
+      "note": "Website order 12/15 12:33 PM. Cutting Edge Lawn & Landscaping (HW customer 1575227). Full truckload delivered to Allegan. $6,472 at regular list price ($294.18/sack), no discount per Nick. QuickBooks invoice #149 emailed 12/15 2:53 PM ET: $6,472 plus $64.72 ACH processing (1%), balance due $6,536.72, unpaid. Not yet in Homeworks. Still need from Hal: forklift and operator confirmation, preferred delivery date.",
+      "totalNote": "Invoice sent 12/15, awaiting payment",
+      "refs": {
+        "quickbooks": [
+          "#149"
+        ]
       },
-      "note": "Website order 12/15 12:33 PM. Cutting Edge Lawn & Landscaping (HW customer 1575227). Full truckload delivered to Allegan. $6,472 at regular list price ($294.18/sack), no discount per Nick. Not invoiced yet. Still need from Hal: forklift and operator confirmation, payment method, preferred delivery date.",
-      "totalNote": "Not invoiced yet",
-      "refs": {},
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/fe05f839922a9c43972a8766/"
     }
   ],
