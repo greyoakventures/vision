@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T17:00:35-05:00",
+  "updatedAt": "2026-12-15T17:19:32-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -340,16 +340,21 @@
       "customer": "Hal T.",
       "product": "Purple Power",
       "sacks": 22,
-      "total": 6472,
-      "stage": "invoice_sent",
+      "total": 6536.72,
+      "stage": "paid",
       "fulfillment": "delivery",
       "dates": {
         "pending": "2026-12-15",
-        "invoice_sent": "2026-12-15"
+        "invoice_sent": "2026-12-15",
+        "paid": "2026-12-15"
       },
-      "next": null,
-      "note": "Website order 12/15 12:33 PM. Cutting Edge Lawn & Landscaping (HW customer 1575227). Full truckload delivered to Allegan. $6,472 at regular list price ($294.18/sack), no discount per Nick. QuickBooks invoice #149 emailed 12/15 2:53 PM ET: $6,472 plus $64.72 ACH processing (1%), balance due $6,536.72, unpaid. Not yet in Homeworks. Still need from Hal: forklift and operator confirmation, preferred delivery date.",
-      "totalNote": "Invoice sent 12/15, awaiting payment",
+      "next": {
+        "label": "Delivery",
+        "approx": "Date to be scheduled",
+        "sortDate": "2026-12-22"
+      },
+      "note": "Website order 12/15 12:33 PM. Cutting Edge Lawn & Landscaping (HW customer 1575227). Full truckload delivered to Allegan. $6,472 at regular list price ($294.18/sack) plus $64.72 ACH processing (1%) on QuickBooks #149 = $6,536.72. Paid in full by ACH 12/15 5:14 PM ET (QB balance $0 verified). Still need from Hal: forklift and operator confirmation, preferred delivery date.",
+      "totalNote": "Paid 12/15",
       "refs": {
         "quickbooks": [
           "#149"
