@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T11:59:58-05:00",
+  "updatedAt": "2026-12-19T06:54:24-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -98,35 +98,6 @@
         ]
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/a44c18cb8585db328b531856/"
-    },
-    {
-      "id": "MS-MWLBGCID",
-      "customer": "Brittany G.",
-      "product": "Purple Power",
-      "sacks": 3,
-      "total": 936,
-      "stage": "delivered",
-      "fulfillment": "pickup",
-      "dates": {
-        "pending": "2026-11-17",
-        "paid": "2026-11-18",
-        "scheduled": "2026-11-18",
-        "delivered": "2026-11-18"
-      },
-      "next": null,
-      "note": "Picked up all 3 sacks at the shop 11/18, 10:30 AM. Paid in full 11/18 (deposited to LMCU), Homeworks #9498 is the invoice of record. QuickBooks #148 voided, never sent.",
-      "refs": {
-        "quickbooks": [],
-        "homeworks": [
-          "#9498"
-        ]
-      },
-      "shopHold": {
-        "arrived": 3,
-        "pickedUp": 3,
-        "remaining": 0
-      },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/a359e38d9b8dd0c9858a654a/"
     },
     {
       "id": "HW-9513",
