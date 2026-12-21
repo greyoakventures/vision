@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T09:13:47-05:00",
+  "updatedAt": "2026-12-21T09:53:48-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -349,14 +349,49 @@
         "approx": "Coming soon",
         "sortDate": "2026-12-21"
       },
-      "note": "Website order 12/19 6:08 PM. 1 sack, shop pickup, paying in person at pickup. Customer will text to schedule pickup. Not invoiced yet.",
+      "note": "Website order 12/19 6:08 PM. 1 sack, shop pickup, paying in person at pickup. Customer will text to schedule pickup. Not invoiced yet. 1 sack reserved from the 12/21 Allendale shop load.",
       "totalNote": "Not invoiced yet",
       "refs": {},
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/25308e0db76317a291d1bfad/"
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/25308e0db76317a291d1bfad/",
+      "shopHold": {
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1
+      }
+    },
+    {
+      "id": "MS-MXXDC6T4",
+      "customer": "Collin",
+      "product": "Purple Power",
+      "sacks": 1,
+      "total": 314.15,
+      "stage": "invoice_sent",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-21",
+        "invoice_sent": "2026-12-21"
+      },
+      "next": null,
+      "note": "Website order 12/21 9:28 AM. Camping World Grand Rapids (Homeworks customer #2951538). 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #150 sent ($314.15 open) and paired unsent Homeworks #9536 created. 1 sack reserved on the lot.",
+      "totalNote": "Invoice sent 12/21, awaiting payment",
+      "refs": {
+        "quickbooks": [
+          "#150"
+        ],
+        "homeworks": [
+          "#9536"
+        ]
+      },
+      "shopHold": {
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1
+      },
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/da812a896323887cc0cd9832/"
     }
   ],
   "shopYard": {
-    "available": 22,
+    "available": 20,
     "onHand": 22,
     "allocated": [
       {
@@ -511,6 +546,22 @@
             "qty": 2
           }
         ]
+      },
+      {
+        "customer": "Mario P.",
+        "id": "MS-MXV070ID",
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1,
+        "pickups": []
+      },
+      {
+        "customer": "Collin",
+        "id": "MS-MXXDC6T4",
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1,
+        "pickups": []
       }
     ],
     "log": [
@@ -629,6 +680,10 @@
       {
         "date": "2026-12-21",
         "text": "Fresh shop truck landed at Allendale, 22 Purple Power super sacks on the lot. 22 on hand, 22 available (Mario P.'s 1-sack order pending pickup scheduling)."
+      },
+      {
+        "date": "2026-12-21",
+        "text": "Reserved 1 sack for Mario P. (MS-MXV070ID) and 1 sack for Collin / Camping World Grand Rapids (MS-MXXDC6T4, QB #150 / HW #9536). 22 on the lot: 2 reserved, 20 available."
       }
     ]
   }
