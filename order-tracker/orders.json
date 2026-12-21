@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:58:50-05:00",
+  "updatedAt": "2026-12-21T09:13:47-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -356,8 +356,8 @@
     }
   ],
   "shopYard": {
-    "available": 0,
-    "onHand": 0,
+    "available": 22,
+    "onHand": 22,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -625,6 +625,10 @@
       {
         "date": "2026-12-11",
         "text": "Bill paid (Homeworks #9532) and picked up his 2 sacks. Lot is empty: 0 on hand, 0 available. Next load coming."
+      },
+      {
+        "date": "2026-12-21",
+        "text": "Fresh shop truck landed at Allendale, 22 Purple Power super sacks on the lot. 22 on hand, 22 available (Mario P.'s 1-sack order pending pickup scheduling)."
       }
     ]
   }
