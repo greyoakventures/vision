@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T06:54:24-05:00",
+  "updatedAt": "2026-12-21T06:58:50-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -332,6 +332,27 @@
         ]
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/fe05f839922a9c43972a8766/"
+    },
+    {
+      "id": "MS-MXV070ID",
+      "customer": "Mario P.",
+      "product": "Purple Power",
+      "sacks": 1,
+      "total": 305,
+      "stage": "pending",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-19"
+      },
+      "next": {
+        "label": "Invoice",
+        "approx": "Coming soon",
+        "sortDate": "2026-12-21"
+      },
+      "note": "Website order 12/19 6:08 PM. 1 sack, shop pickup, paying in person at pickup. Customer will text to schedule pickup. Not invoiced yet.",
+      "totalNote": "Not invoiced yet",
+      "refs": {},
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/25308e0db76317a291d1bfad/"
     }
   ],
   "shopYard": {
