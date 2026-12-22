@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T12:00:43-05:00",
+  "updatedAt": "2026-12-22T12:44:17-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -397,10 +397,40 @@
         "remaining": 1
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/da812a896323887cc0cd9832/"
+    },
+    {
+      "id": "MS-MXYZI5ZJ",
+      "customer": "Thomas M.",
+      "product": "Purple Power",
+      "sacks": 1,
+      "total": 314.15,
+      "stage": "pending",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-22"
+      },
+      "next": {
+        "label": "Invoice",
+        "approx": "Ready to send",
+        "sortDate": "2026-12-22"
+      },
+      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 created ($314.15, unsent pending Nick's go-ahead). 1 sack reserved on the lot.",
+      "totalNote": "Invoice drafted, awaiting send",
+      "refs": {
+        "quickbooks": [
+          "#152"
+        ]
+      },
+      "shopHold": {
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1
+      },
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/1a40193609566b0dad52dae8/"
     }
   ],
   "shopYard": {
-    "available": 20,
+    "available": 19,
     "onHand": 22,
     "allocated": [
       {
@@ -571,6 +601,14 @@
         "pickedUp": 0,
         "remaining": 1,
         "pickups": []
+      },
+      {
+        "customer": "Thomas M.",
+        "id": "MS-MXYZI5ZJ",
+        "arrived": 1,
+        "pickedUp": 0,
+        "remaining": 1,
+        "pickups": []
       }
     ],
     "log": [
@@ -697,6 +735,10 @@
       {
         "date": "2026-12-22",
         "text": "Mario P. (MS-MXV070ID) paid in full ($314.15, QuickBooks #151). 1 sack still reserved on the lot; 22 on hand, 20 available."
+      },
+      {
+        "date": "2026-12-22",
+        "text": "Reserved 1 sack for Thomas M. (MS-MXYZI5ZJ, QuickBooks #152 drafted, awaiting send). 22 on the lot: 3 reserved (Mario P. paid, Collin, Thomas M.), 19 available."
       }
     ]
   }
