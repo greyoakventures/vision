@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T12:44:17-05:00",
+  "updatedAt": "2026-12-22T13:04:23-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -404,21 +404,21 @@
       "product": "Purple Power",
       "sacks": 1,
       "total": 314.15,
-      "stage": "pending",
+      "stage": "invoice_sent",
       "fulfillment": "pickup",
       "dates": {
-        "pending": "2026-12-22"
+        "pending": "2026-12-22",
+        "invoice_sent": "2026-12-22"
       },
-      "next": {
-        "label": "Invoice",
-        "approx": "Ready to send",
-        "sortDate": "2026-12-22"
-      },
-      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 created ($314.15, unsent pending Nick's go-ahead). 1 sack reserved on the lot.",
-      "totalNote": "Invoice drafted, awaiting send",
+      "next": null,
+      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 emailed 12/22 ($314.15 open) and paired unsent Homeworks #9544 created (customer #3274268). 1 sack reserved on the lot.",
+      "totalNote": "Invoice sent 12/22, awaiting payment",
       "refs": {
         "quickbooks": [
           "#152"
+        ],
+        "homeworks": [
+          "#9544"
         ]
       },
       "shopHold": {
@@ -426,7 +426,7 @@
         "pickedUp": 0,
         "remaining": 1
       },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/1a40193609566b0dad52dae8/"
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/8efb837bab07544c5102d3f2/"
     }
   ],
   "shopYard": {
