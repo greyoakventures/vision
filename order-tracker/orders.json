@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T09:53:48-05:00",
+  "updatedAt": "2026-12-22T10:56:25-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -338,20 +338,26 @@
       "customer": "Mario P.",
       "product": "Purple Power",
       "sacks": 1,
-      "total": 305,
-      "stage": "pending",
+      "total": 314.15,
+      "stage": "paid",
       "fulfillment": "pickup",
       "dates": {
-        "pending": "2026-12-19"
+        "pending": "2026-12-19",
+        "invoice_sent": "2026-12-22",
+        "paid": "2026-12-22"
       },
       "next": {
-        "label": "Invoice",
-        "approx": "Coming soon",
-        "sortDate": "2026-12-21"
+        "label": "Pickup",
+        "approx": "Date to be scheduled",
+        "sortDate": "2026-12-23"
       },
-      "note": "Website order 12/19 6:08 PM. 1 sack, shop pickup, paying in person at pickup. Customer will text to schedule pickup. Not invoiced yet. 1 sack reserved from the 12/21 Allendale shop load.",
-      "totalNote": "Not invoiced yet",
-      "refs": {},
+      "note": "Website order 12/19 6:08 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. Paid in full 12/22 via QuickBooks #151 (balance $0 verified). 1 sack reserved on the lot, awaiting pickup scheduling.",
+      "totalNote": "Paid 12/22",
+      "refs": {
+        "quickbooks": [
+          "#151"
+        ]
+      },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/25308e0db76317a291d1bfad/",
       "shopHold": {
         "arrived": 1,
@@ -684,6 +690,10 @@
       {
         "date": "2026-12-21",
         "text": "Reserved 1 sack for Mario P. (MS-MXV070ID) and 1 sack for Collin / Camping World Grand Rapids (MS-MXXDC6T4, QB #150 / HW #9536). 22 on the lot: 2 reserved, 20 available."
+      },
+      {
+        "date": "2026-12-22",
+        "text": "Mario P. (MS-MXV070ID) paid in full ($314.15, QuickBooks #151). 1 sack still reserved on the lot; 22 on hand, 20 available."
       }
     ]
   }
