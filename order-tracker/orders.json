@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T13:04:23-05:00",
+  "updatedAt": "2026-12-22T16:54:19-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -374,15 +374,20 @@
       "product": "Purple Power",
       "sacks": 1,
       "total": 314.15,
-      "stage": "invoice_sent",
+      "stage": "paid",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-21",
-        "invoice_sent": "2026-12-21"
+        "invoice_sent": "2026-12-21",
+        "paid": "2026-12-22"
       },
-      "next": null,
-      "note": "Website order 12/21 9:28 AM. Camping World Grand Rapids (Homeworks customer #2951538). 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #150 sent ($314.15 open) and paired unsent Homeworks #9536 created. 1 sack reserved on the lot.",
-      "totalNote": "Invoice sent 12/21, awaiting payment",
+      "next": {
+        "label": "Pickup",
+        "approx": "Date to be scheduled",
+        "sortDate": "2026-12-23"
+      },
+      "note": "Website order 12/21 9:28 AM. Camping World Grand Rapids (Homeworks customer #2951538). 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. Paid in full 12/22 by card via QuickBooks #150. Paired unsent Homeworks #9536 still shows unpaid. 1 sack reserved on the lot, awaiting pickup scheduling.",
+      "totalNote": "Paid 12/22",
       "refs": {
         "quickbooks": [
           "#150"
@@ -404,15 +409,20 @@
       "product": "Purple Power",
       "sacks": 1,
       "total": 314.15,
-      "stage": "invoice_sent",
+      "stage": "paid",
       "fulfillment": "pickup",
       "dates": {
         "pending": "2026-12-22",
-        "invoice_sent": "2026-12-22"
+        "invoice_sent": "2026-12-22",
+        "paid": "2026-12-22"
       },
-      "next": null,
-      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 emailed 12/22 ($314.15 open) and paired unsent Homeworks #9544 created (customer #3274268). 1 sack reserved on the lot.",
-      "totalNote": "Invoice sent 12/22, awaiting payment",
+      "next": {
+        "label": "Pickup",
+        "approx": "Date to be scheduled",
+        "sortDate": "2026-12-23"
+      },
+      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 emailed 12/22 and paid in full 12/22 via QuickBooks. Paired unsent Homeworks #9544 (customer #3274268) still shows unpaid. 1 sack reserved on the lot, awaiting pickup scheduling.",
+      "totalNote": "Paid 12/22",
       "refs": {
         "quickbooks": [
           "#152"
@@ -739,6 +749,10 @@
       {
         "date": "2026-12-22",
         "text": "Reserved 1 sack for Thomas M. (MS-MXYZI5ZJ, QuickBooks #152 drafted, awaiting send). 22 on the lot: 3 reserved (Mario P. paid, Collin, Thomas M.), 19 available."
+      },
+      {
+        "date": "2026-12-22",
+        "text": "Collin / Camping World Grand Rapids (MS-MXXDC6T4, QuickBooks #150) and Thomas M. (MS-MXYZI5ZJ, QuickBooks #152) paid in full ($314.15 each). Both sacks still reserved on the lot; 22 on hand, 3 reserved (Mario P., Collin, Thomas M.), 19 available."
       }
     ]
   }
