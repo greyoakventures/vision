@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T16:54:19-05:00",
+  "updatedAt": "2026-12-23T11:44:49-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -437,11 +437,40 @@
         "remaining": 1
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/8efb837bab07544c5102d3f2/"
+    },
+    {
+      "id": "MS-MY08MFFZ",
+      "customer": "Brody S.",
+      "product": "Purple Power",
+      "sacks": 2,
+      "total": 610,
+      "stage": "delivered",
+      "fulfillment": "pickup",
+      "dates": {
+        "pending": "2026-12-23",
+        "scheduled": "2026-12-23",
+        "paid": "2026-12-23",
+        "delivered": "2026-12-23"
+      },
+      "next": null,
+      "note": "Website order 12/23 9:38 AM. 2 sacks, paid in full 12/23 in cash (Homeworks #9545, $610 verified). Picked up at the Allendale shop 12/23. Complete.",
+      "totalNote": "Paid 12/23",
+      "refs": {
+        "homeworks": [
+          "#9545"
+        ]
+      },
+      "shopHold": {
+        "arrived": 2,
+        "pickedUp": 2,
+        "remaining": 0
+      },
+      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/41a58b3ed2185c138cd174c4/"
     }
   ],
   "shopYard": {
-    "available": 19,
-    "onHand": 22,
+    "available": 17,
+    "onHand": 20,
     "allocated": [
       {
         "customer": "Nick O.",
@@ -619,6 +648,19 @@
         "pickedUp": 0,
         "remaining": 1,
         "pickups": []
+      },
+      {
+        "customer": "Brody S.",
+        "id": "MS-MY08MFFZ",
+        "arrived": 2,
+        "pickedUp": 2,
+        "remaining": 0,
+        "pickups": [
+          {
+            "date": "2026-12-23",
+            "qty": 2
+          }
+        ]
       }
     ],
     "log": [
@@ -753,6 +795,10 @@
       {
         "date": "2026-12-22",
         "text": "Collin / Camping World Grand Rapids (MS-MXXDC6T4, QuickBooks #150) and Thomas M. (MS-MXYZI5ZJ, QuickBooks #152) paid in full ($314.15 each). Both sacks still reserved on the lot; 22 on hand, 3 reserved (Mario P., Collin, Thomas M.), 19 available."
+      },
+      {
+        "date": "2026-12-23",
+        "text": "Brody S. (MS-MY08MFFZ) paid $610 in cash (Homeworks #9545) and picked up 2 sacks. 20 on the lot: 3 reserved (Mario P., Collin, Thomas M.), 17 available."
       }
     ]
   }
