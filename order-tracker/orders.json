@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T11:44:49-05:00",
+  "updatedAt": "2026-12-23T18:49:06-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -351,7 +351,7 @@
         "approx": "Date to be scheduled",
         "sortDate": "2026-12-23"
       },
-      "note": "Website order 12/19 6:08 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. Paid in full 12/22 via QuickBooks #151 (balance $0 verified). 1 sack reserved on the lot, awaiting pickup scheduling.",
+      "note": "Website order 12/19 6:08 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. Paid in full 12/22 via QuickBooks #151 (balance $0 verified); paired Homeworks #9543 marked paid 12/23 (6:47 PM EST). 1 sack reserved on the lot, awaiting pickup scheduling.",
       "totalNote": "Paid 12/22",
       "refs": {
         "quickbooks": [
@@ -421,7 +421,7 @@
         "approx": "Date to be scheduled",
         "sortDate": "2026-12-23"
       },
-      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 emailed 12/22 and paid in full 12/22 via QuickBooks. Paired unsent Homeworks #9544 (customer #3274268) still shows unpaid. 1 sack reserved on the lot, awaiting pickup scheduling.",
+      "note": "Website order 12/22 12:35 PM. 1 sack, Allendale shop pickup, $305 plus $9.15 (3%) processing fee = $314.15. QuickBooks #152 emailed 12/22 and paid in full 12/22 via QuickBooks; paired Homeworks #9544 (customer #3274268) marked paid 12/23 (6:46 PM EST). 1 sack reserved on the lot, awaiting pickup scheduling.",
       "totalNote": "Paid 12/22",
       "refs": {
         "quickbooks": [
@@ -799,6 +799,10 @@
       {
         "date": "2026-12-23",
         "text": "Brody S. (MS-MY08MFFZ) paid $610 in cash (Homeworks #9545) and picked up 2 sacks. 20 on the lot: 3 reserved (Mario P., Collin, Thomas M.), 17 available."
+      },
+      {
+        "date": "2026-12-23",
+        "text": "Homeworks #9543 (Mario P., MS-MXV070ID) and #9544 (Thomas M., MS-MXYZI5ZJ) marked paid ($314.15 each, matching QuickBooks #151 and #152). Both sacks still held on the lot; stock unchanged at 20 on hand, 3 reserved, 17 available."
       }
     ]
   }
