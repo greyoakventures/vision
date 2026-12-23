@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "flowTitles": {
     "michigan-salt": "Order flow",
-    "grey-oak": "Walkthrough request flow"
+    "grey-oak": "Friction Miner booking flow"
   },
   "layerNames": {
     "grey-oak": {
@@ -13,6 +13,7 @@
   },
   "watch": {
     "grey-oak": [
+      "frictionminer.com is not serving the Friction Miner site yet (Cloudflare \"DNS points to prohibited IP\" on HTTP, HTTPS handshake fails), while the old Walkthrough URLs and frictionmining.com already send visitors there. The site is up at frictionminer.onrender.com.",
       "Business data on the signup-only account: the Prospect Tracker, Blueprint sheets, and brand files sit on the greyoakventures@gmail.com Drive. Move them to nick@greyoakventures.com as proposed.",
       "The live greyoakventures.com is served from a branch of the Michigan Salt repo, by a Render service named 'sandbox'. A push to the wrong branch could change the wrong site. Consider giving it its own repo and service.",
       "The Walkthrough page is now public at /walkthrough/, linked from the home page, and listed in the sitemap, so search engines can index it. The Blueprint page is still noindex. The preview host is noindex and its robots.txt disallows crawlers.",
@@ -28,8 +29,8 @@
       "The truck tracker's first version put customer contacts in the public repo's git history on Nov 2 before it was encrypted. Consider rewriting that history or confirming it's acceptable."
     ]
   },
-  "lastUpdated": "2026-12-16T06:25-05:00",
-  "lastUpdatedLabel": "Dec 16, 2026, 6:25 AM ET",
+  "lastUpdated": "2026-12-23T06:33-05:00",
+  "lastUpdatedLabel": "Dec 23, 2026, 6:33 AM ET",
   "projects": [
     {
       "id": "michigan-salt",
@@ -45,9 +46,9 @@
       "name": "Grey Oak Ventures",
       "domain": "greyoakventures.com",
       "filled": true,
-      "summary": "AI Walkthrough offer: site, request form, auto-reply, booking.",
-      "updated": "2026-12-08T06:36-05:00",
-      "updatedLabel": "Dec 8, 2026, 6:36 AM ET"
+      "summary": "Parent company site, plus the Friction Miner brand site (formerly the AI Walkthrough), with booking.",
+      "updated": "2026-12-23T06:33-05:00",
+      "updatedLabel": "Dec 23, 2026, 6:33 AM ET"
     },
     {
       "id": "augusta",
@@ -412,8 +413,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Dec 5, 2026 (7:49 AM ET): home menu and teaser for the Walkthrough, and the Walkthrough on the clean /walkthrough/ path.",
-      "lastVerified": "2026-12-08",
+      "notes": "Serves greyoakventures.com and www. Free static site that auto-deploys from the greyoak-site-sandbox branch. The service is still named 'sandbox' even though it serves the live domain. Last deploy Dec 23, 2026 (1:17 AM ET): minimal holdings home page with a Portfolio logo bar, and the old Walkthrough URLs now redirect to frictionminer.com.",
+      "lastVerified": "2026-12-23",
       "connects": [
         "go-site-pages",
         "go-walkthrough-page",
@@ -1325,12 +1326,13 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Home page: stacked logo, an AI Walkthrough link in the top menu, a short teaser that points to the Walkthrough, an email signup form, and footer. No framework, no build step. Edna design, J3 copy. The menu link and teaser went live Dec 5, 2026.",
-      "lastVerified": "2026-12-08",
+      "notes": "Home page, redesigned Dec 23, 2026 as a minimal holdings page: Grey Oak Ventures as an independent parent company, an email signup form, and a Portfolio logo bar that links to frictionminer.com. The earlier AI Walkthrough menu link and teaser are gone. Still uses FormSubmit for the signup and GoatCounter. No framework, no build step.",
+      "lastVerified": "2026-12-23",
       "connects": [
         "formsubmit",
         "go-goatcounter",
-        "go-walkthrough-page"
+        "go-walkthrough-page",
+        "fm-domain"
       ],
       "overlapGroup": null
     },
@@ -1340,8 +1342,8 @@
         "grey-oak"
       ],
       "layer": "frontend",
-      "name": "Walkthrough page",
-      "short": "Walkthrough page",
+      "name": "Old Walkthrough URLs (redirect)",
+      "short": "Walkthrough redirect",
       "logo": "",
       "color": "#6B7280",
       "status": "live",
@@ -1364,10 +1366,10 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Public Walkthrough page at https://greyoakventures.com/walkthrough/. Launched Dec 3, 2026 as a paid AI Walkthrough offer, with a request form (name, company, role, phone, email). Dec 5, 2026: clean /walkthrough/ path, linked from the home page menu, listed in the sitemap, and indexable (no noindex tag). The old private slug and /walkthrough.html redirect here and stay noindex. The page shows the contact email hello@greyoakventures.com. Whether that is its own mailbox or an alias is unconfirmed. GoatCounter is not on this page.",
-      "lastVerified": "2026-12-08",
+      "notes": "Since Dec 23, 2026, greyoakventures.com/walkthrough/, /walkthrough.html, and the old private slug no longer show the Walkthrough page or its request form. Each one is a short redirect page (noindex) that sends visitors to https://frictionminer.com/. Checked live Dec 23: all three return the redirect page. As of the Dec 23 morning check, frictionminer.com itself was not serving the site (see the frictionminer.com entry).",
+      "lastVerified": "2026-12-23",
       "connects": [
-        "formsubmit"
+        "fm-domain"
       ],
       "overlapGroup": null
     },
@@ -1432,8 +1434,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Receives the home signup, the Walkthrough request, and the Blueprint invite, and emails each one to Nick as a table. The target address is hidden in the form code. Spam trap field, no captcha. On the separate preview host only, a script blocks FormSubmit so preview forms do not send.",
-      "lastVerified": "2026-12-08",
+      "notes": "Receives the home signup and the Blueprint invite, and emails each one to Nick as a table. The Walkthrough request form that also used FormSubmit was removed on Dec 23, 2026, when the Walkthrough URLs became redirects to frictionminer.com. The Friction Miner page has no FormSubmit form. The target address is hidden in the form code. Spam trap field, no captcha. On the separate preview host only, a script blocks FormSubmit so preview forms do not send.",
+      "lastVerified": "2026-12-23",
       "connects": [
         "go-gmail"
       ],
@@ -1495,7 +1497,7 @@
       "links": [],
       "confirmed": true,
       "notes": "Primary Grey Oak inbox. FormSubmit delivers 'New Walkthrough request' emails here. Labels in use: 'Walkthrough auto-replied' and 'Walkthrough Nick alerted'.",
-      "lastVerified": "2026-11-02",
+      "lastVerified": "2026-12-23",
       "connects": [
         "go-autoreply"
       ],
@@ -1523,9 +1525,9 @@
       },
       "lives": {},
       "links": [],
-      "confirmed": true,
-      "notes": "When a 'New Walkthrough request' email lands, an automated reply ('Your Walkthrough request') goes out from nick@greyoakventures.com and the thread is labeled. Tested Oct 16. Which bot runs it, and the routine's code, are unconfirmed. A 5-step follow-up email series is drafted but not launched.",
-      "lastVerified": "2026-11-02",
+      "confirmed": false,
+      "notes": "When a 'New Walkthrough request' email landed, an automated reply went out from nick@greyoakventures.com and the thread was labeled. Tested Oct 16. Which bot runs it, and the routine's code, are unconfirmed. Since Dec 23, 2026 the Walkthrough request form is gone, so whether this routine still has anything to answer is unconfirmed. A 5-step follow-up email series was drafted but not launched.",
+      "lastVerified": "2026-12-23",
       "connects": [
         "go-calendar"
       ],
@@ -1558,8 +1560,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "Booking page renamed \"Meet with Nick Davidson\" (logged Dec 4, 2026) and set to meet in person. December bookings on the Grey Oak calendar use that title and the location \"At your business (in person)\". Leslie owns Nick's calendars.",
-      "lastVerified": "2026-12-08",
+      "notes": "Booking page titled \"Meet with Nick Davidson\", set to meet in person. Since Dec 23, 2026 the same booking schedule is embedded on the Friction Miner page as \"Book a 30-minute intro call\" (checked: the embed opens the \"Meet with Nick Davidson\" schedule). Leslie owns Nick's calendars.",
+      "lastVerified": "2026-12-23",
       "connects": [],
       "overlapGroup": null
     },
@@ -1764,8 +1766,8 @@
       },
       "links": [],
       "confirmed": true,
-      "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to the greyoak-site-sandbox branch auto-deploys greyoakventures.com. Last change on that branch Dec 5, 2026. A separate branch, greyoak-home-walkthrough-preview-host, feeds the preview host only and says not to merge it into the live branch.",
-      "lastVerified": "2026-12-08",
+      "notes": "The Grey Oak site lives on a branch of the Michigan Salt repo. Every push to the greyoak-site-sandbox branch auto-deploys greyoakventures.com. Last change on that branch Dec 23, 2026 (2c36991): holdings home page and Walkthrough redirects to frictionminer.com. A separate branch, greyoak-home-walkthrough-preview-host, feeds the preview host only and says not to merge it into the live branch.",
+      "lastVerified": "2026-12-23",
       "connects": [
         "render-greyoak-site"
       ],
@@ -1900,6 +1902,185 @@
       "lastVerified": "2026-11-03",
       "connects": [],
       "overlapGroup": null
+    },
+    {
+      "id": "fm-domain",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "edge",
+      "name": "frictionminer.com",
+      "short": "Friction Miner domain",
+      "logo": "porkbun",
+      "color": "#EF7878",
+      "status": "not serving",
+      "cost": {
+        "monthly": 0.98,
+        "basis": "Porkbun order #13168284 (Dec 23, 2026): frictionminer.com registration $11.81 for one year, paid through Dec 23, 2027. $11.81 / 12.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://frictionminer.com",
+        "dashboard": "https://porkbun.com/account/domainsSpeedy"
+      },
+      "links": [
+        {
+          "label": "Site on Render",
+          "url": "https://frictionminer.onrender.com"
+        }
+      ],
+      "confirmed": true,
+      "notes": "Registered at Porkbun Dec 23, 2026 with frictionmining.com, for the Friction Miner brand that replaces the AI Walkthrough. DNS is at Porkbun. Apex A records point to Render (216.24.57.16 and 216.24.57.18); www is a CNAME to frictionminer.onrender.com. Checked Dec 23 morning: the domain does not serve the site. HTTP returns a Cloudflare 403 page, \"DNS points to prohibited IP\", and HTTPS fails the TLS handshake, for both the apex and www. The Friction Miner site itself is live at frictionminer.onrender.com. Whether the custom domain still needs to be added or verified on the Render service is unconfirmed. MX records point to Porkbun email forwarding.",
+      "lastVerified": "2026-12-23",
+      "connects": [
+        "render-frictionminer"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "fm-domain-alt",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "edge",
+      "name": "frictionmining.com",
+      "short": "Forwarding domain",
+      "logo": "porkbun",
+      "color": "#EF7878",
+      "status": "live",
+      "cost": {
+        "monthly": 0.98,
+        "basis": "Porkbun order #13168284 (Dec 23, 2026): frictionmining.com registration $11.81 for one year, paid through Dec 23, 2027. $11.81 / 12.",
+        "kind": "list-price"
+      },
+      "owner": {
+        "bots": [],
+        "person": "Nick"
+      },
+      "lives": {
+        "url": "https://frictionmining.com",
+        "dashboard": "https://porkbun.com/account/domainsSpeedy"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Registered at Porkbun Dec 23, 2026 together with frictionminer.com. Checked Dec 23: frictionmining.com and www.frictionmining.com answer with a 301 redirect to https://frictionminer.com/ (Porkbun forwarding). Because frictionminer.com was not serving that morning, this forward currently lands on the same error.",
+      "lastVerified": "2026-12-23",
+      "connects": [
+        "fm-domain"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "render-frictionminer",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "hosting",
+      "name": "Render static site: frictionminer",
+      "short": "Render · Friction Miner",
+      "logo": "render",
+      "color": "#46E3B7",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Render static sites are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "frictionminer (main)",
+        "url": "https://frictionminer.onrender.com",
+        "dashboard": "https://dashboard.render.com/static/srv-dclmf7jtqb8s73e40c0g"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "New Dec 23, 2026 (created 1:18 AM ET). Free Render static site that auto-deploys from the main branch of the frictionminer repo. First deploy succeeded. Live at https://frictionminer.onrender.com (200). The custom domain frictionminer.com was not serving the site at the Dec 23 morning check.",
+      "lastVerified": "2026-12-23",
+      "connects": [
+        "fm-page"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "fm-page",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "frontend",
+      "name": "Friction Miner landing page",
+      "short": "Friction Miner page",
+      "logo": "html5",
+      "color": "#E34F26",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "Plain files on the free static site.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "frictionminer (main)",
+        "url": "https://frictionminer.onrender.com"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "Landing page for Friction Miner, a Grey Oak Ventures brand, added Dec 23, 2026. Static HTML and CSS, no build step. It loads Google Fonts and embeds the Google Calendar booking schedule for a 30-minute intro call. No FormSubmit form and no GoatCounter script on the page. The page lists the contact email hello@greyoakventures.com. robots.txt allows crawlers.",
+      "lastVerified": "2026-12-23",
+      "connects": [
+        "go-calendar"
+      ],
+      "overlapGroup": null
+    },
+    {
+      "id": "gh-frictionminer",
+      "projects": [
+        "grey-oak"
+      ],
+      "layer": "code",
+      "name": "GitHub repo: frictionminer",
+      "short": "GitHub · Friction Miner",
+      "logo": "github",
+      "color": "#181717",
+      "status": "live",
+      "cost": {
+        "monthly": 0,
+        "basis": "GitHub Free plan. Private repos are free.",
+        "kind": "free"
+      },
+      "owner": {
+        "bots": [
+          "Flynn"
+        ],
+        "person": "Nick"
+      },
+      "lives": {
+        "repo": "frictionminer",
+        "url": "https://github.com/greyoakventures/frictionminer"
+      },
+      "links": [],
+      "confirmed": true,
+      "notes": "New private repo, first commit Dec 23, 2026 (1:17 AM ET): \"Initial Friction Miner landing page\". One branch, main. Pushes auto-deploy the Render static site frictionminer.",
+      "lastVerified": "2026-12-23",
+      "connects": [
+        "render-frictionminer"
+      ],
+      "overlapGroup": null
     }
   ],
   "bots": [
@@ -1956,7 +2137,11 @@
         "go-gh-brief",
         "render-daily-brief",
         "render-greyoak-site",
-        "render-greyoak-preview"
+        "render-greyoak-preview",
+        "fm-domain",
+        "render-frictionminer",
+        "fm-page",
+        "gh-frictionminer"
       ],
       "confirmed": true,
       "notes": "Wrote and ships the site and ops board (commits in the repo history)."
@@ -2080,58 +2265,43 @@
           "go-domain",
           "go-cdn",
           "render-greyoak-site",
-          "go-walkthrough-page",
+          "go-site-pages",
           "go-goatcounter"
         ],
-        "detail": "A prospect opens greyoakventures.com or the Walkthrough page at /walkthrough/, which is linked from the home page menu. Porkbun DNS points to Render, and Render's CDN serves the page. GoatCounter counts the home page; it is not on the Walkthrough page."
+        "detail": "A visitor opens greyoakventures.com, now a holdings home page with a Portfolio logo bar. GoatCounter counts the home page. The signup form there still goes through FormSubmit."
       },
       {
         "step": 2,
-        "title": "Request",
-        "icon": "send",
+        "title": "Friction Miner",
+        "icon": "globe",
         "components": [
+          "go-site-pages",
           "go-walkthrough-page",
-          "formsubmit"
+          "fm-domain",
+          "fm-domain-alt",
+          "render-frictionminer",
+          "fm-page"
         ],
-        "detail": "They fill in the Walkthrough request form. FormSubmit receives it."
+        "detail": "The Portfolio link, and the old /walkthrough/ URLs, point to frictionminer.com. frictionmining.com forwards there too. On Dec 23 the custom domain was not serving the site; the page was live at frictionminer.onrender.com."
       },
       {
         "step": 3,
-        "title": "Alert",
-        "icon": "mail",
-        "components": [
-          "formsubmit",
-          "go-gmail"
-        ],
-        "detail": "FormSubmit emails a 'New Walkthrough request' table to nick@greyoakventures.com."
-      },
-      {
-        "step": 4,
-        "title": "Auto-reply",
-        "icon": "send",
-        "components": [
-          "go-autoreply",
-          "go-gmail"
-        ],
-        "detail": "An automatic reply goes out from nick@greyoakventures.com and the thread gets labeled."
-      },
-      {
-        "step": 5,
         "title": "Book",
         "icon": "calc",
         "components": [
+          "fm-page",
           "go-calendar"
         ],
-        "detail": "The prospect picks a time on the \"Meet with Nick Davidson\" booking page (in person), and it lands on the Grey Oak calendar."
+        "detail": "The Friction Miner page embeds the \"Meet with Nick Davidson\" Google Calendar booking schedule as a 30-minute intro call. The old Walkthrough request form is no longer on the site."
       },
       {
-        "step": 6,
-        "title": "Walkthrough",
+        "step": 4,
+        "title": "On-site visit",
         "icon": "truck",
         "components": [
           "go-prospects"
         ],
-        "detail": "Nick does the on-site day and follows up by hand. The follow-up email series is drafted but not launched."
+        "detail": "Nick does the in-person visit and follows up by hand. The follow-up email series is drafted but not launched."
       }
     ],
     "michigan-salt": [
@@ -2212,6 +2382,26 @@
     ]
   },
   "changes": [
+    {
+      "date": "2026-12-23",
+      "project": "grey-oak",
+      "text": "New: Friction Miner site (private repo frictionminer and free Render static site frictionminer), replacing the AI Walkthrough. The page embeds the Google Calendar booking schedule. No new hosting cost."
+    },
+    {
+      "date": "2026-12-23",
+      "project": "grey-oak",
+      "text": "New domains: frictionminer.com and frictionmining.com registered at Porkbun, $11.81 each for the year (about $0.98/mo each). frictionmining.com forwards to frictionminer.com."
+    },
+    {
+      "date": "2026-12-23",
+      "project": "grey-oak",
+      "text": "frictionminer.com and www were not serving the site at the morning check: HTTP shows a Cloudflare \"DNS points to prohibited IP\" page and HTTPS fails. The site loads at frictionminer.onrender.com. Cause unconfirmed."
+    },
+    {
+      "date": "2026-12-23",
+      "project": "grey-oak",
+      "text": "greyoakventures.com: home page is now a minimal holdings page with a Portfolio logo bar, and /walkthrough/, /walkthrough.html, and the old private slug redirect to frictionminer.com. The Walkthrough request form is gone."
+    },
     {
       "date": "2026-12-15",
       "project": "michigan-salt",
