@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T18:49:06-05:00",
+  "updatedAt": "2026-12-26T07:00:36-05:00",
   "orders": [
     {
       "id": "MS-MVTFRDEG",
@@ -129,35 +129,6 @@
         "remaining": 0
       },
       "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/77141d3d0037ae3b13daf93e/"
-    },
-    {
-      "id": "WALKIN-20261125-GARBER",
-      "customer": "Josh G.",
-      "product": "Purple Power",
-      "sacks": 3,
-      "total": 920,
-      "stage": "delivered",
-      "fulfillment": "pickup",
-      "dates": {
-        "pending": "2026-11-25",
-        "paid": "2026-11-25",
-        "delivered": "2026-11-25"
-      },
-      "next": null,
-      "note": "Walk-in, picked up 3 sacks at the shop 11/25 and paid in full at pickup ($920, about $306.67 a sack). Homeworks #9516 (payment still to be recorded in Homeworks).",
-      "refs": {
-        "quickbooks": [],
-        "homeworks": [
-          "#9516"
-        ]
-      },
-      "totalNote": "Paid at pickup 11/25",
-      "shopHold": {
-        "arrived": 3,
-        "pickedUp": 3,
-        "remaining": 0
-      },
-      "customerUrl": "https://greyoakventures.github.io/vision/order-tracker/c/f94df936c75671cd3471069e/"
     },
     {
       "id": "MS-MWYYC9ZK",
